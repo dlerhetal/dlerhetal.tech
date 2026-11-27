@@ -409,6 +409,16 @@ footer { color: var(--muted); font-size: .85rem; padding: 24px 0 40px; border-to
       }).catch(function (e) { $("driveStatus").textContent = "Not saved to Drive: " + e.message + " Answers are still in this browser."; });
   }
 
+  function tokenKey() { return CFG.localStoragePrefix + ".driveToken"; }
+  function safeSessionSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  function signedIn(t) {
+    token = t;
+    $("signInBtn").classList.add("hidden"); $("driveRow").classList.remove("hidden");
+    $("signInNote").textContent = ""; setStoreLine();
+    // Open (or create) the project file straight away when a label is already typed.
+    if ($("projectLabel").value.trim()) openDrive();
+    else $("driveStatus").textContent = "Type a project label, then press Open or create the project file.";
+  }
   function setupGoogle() {
     if (!CFG.googleClientId) {
       $("signInNote").textContent = "Google sign-in is not set up for this copy of the page.";
@@ -421,11 +431,14 @@ footer { color: var(--muted); font-size: .85rem; padding: 24px 0 40px; border-to
         client_id: CFG.googleClientId, scope: CFG.driveScope,
         callback: function (resp) {
           if (resp.error) { $("signInNote").textContent = "Sign-in did not finish: " + resp.error; return; }
-          token = resp.access_token;
-          $("signInBtn").classList.add("hidden"); $("driveRow").classList.remove("hidden");
-          $("signInNote").textContent = ""; setStoreLine();
+          // Keep the token for this browser tab session only, so a reload does not force a new sign-in.
+          safeSessionSet(tokenKey(), JSON.stringify({ t: resp.access_token, exp: Date.now() + (Number(resp.expires_in || 3600) - 60) * 1000 }));
+          signedIn(resp.access_token);
         }
       });
+      var saved = null;
+      try { saved = JSON.parse(sessionStorage.getItem(tokenKey()) || "null"); } catch (e) { saved = null; }
+      if (saved && saved.t && saved.exp > Date.now()) { signedIn(saved.t); return; }
       $("signInBtn").classList.remove("hidden");
     };
     s.onerror = function () { $("signInNote").textContent = "The Google sign-in script did not load. Answers save in this browser only."; };
@@ -448,6 +461,7 @@ footer { color: var(--muted); font-size: .85rem; padding: 24px 0 40px; border-to
     $("signOutBtn").addEventListener("click", function () {
       if (token && window.google) google.accounts.oauth2.revoke(token, function () {});
       token = null; driveFileId = null; $("saveDriveBtn").disabled = true;
+      try { sessionStorage.removeItem(tokenKey()); } catch (e) {}
       $("driveRow").classList.add("hidden"); $("signInBtn").classList.remove("hidden");
       $("driveStatus").textContent = ""; setStoreLine();
     });
