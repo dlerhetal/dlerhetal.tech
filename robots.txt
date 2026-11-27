@@ -25,6 +25,11 @@ Disallow: /qbo/
 # site service answers for a device the owner has set up. Reached by direct link only.
 Disallow: /who/
 
+# Project runner (added 2026-11-27). A generic shell with no project data in it; each
+# project's answers load at run time from that project's own Drive file after sign-in.
+# Reached by direct link only, never linked from the index.
+Disallow: /runner/
+
 # --- Everything else is deliberately public and stays crawlable ---
 # /                        the site index
 # /tutorials/  /setup/     published how-to material

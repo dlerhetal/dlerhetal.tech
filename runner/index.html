@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Project Runner</title>
+<style>
+:root {
+  --blue: #1A3C6E;
+  --gold: #FFCD00;
+  --bg: #F5F7FA;
+  --card: #FFFFFF;
+  --ink: #1B2430;
+  --muted: #5A6675;
+  --line: #D7DEE8;
+  --chip: #EEF2F7;
+  --chipOn: #1A3C6E;
+  --chipOnInk: #FFFFFF;
+  --goldInk: #1B2430;
+  --ok: #1E6B3A;
+  --warn: #8A5A00;
+  --headBg: #1A3C6E;
+  --headInk: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1620; --card: #17212E; --ink: #E6ECF3; --muted: #A3B0C0; --line: #2A3747;
+    --chip: #223042; --chipOn: #FFCD00; --chipOnInk: #1B2430; --ok: #6FD08E; --warn: #F2C14E;
+    --headBg: #0B1A30; --headInk: #FFFFFF;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1620; --card: #17212E; --ink: #E6ECF3; --muted: #A3B0C0; --line: #2A3747;
+  --chip: #223042; --chipOn: #FFCD00; --chipOnInk: #1B2430; --ok: #6FD08E; --warn: #F2C14E;
+  --headBg: #0B1A30; --headInk: #FFFFFF;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 17px; line-height: 1.45;
+}
+header { background: var(--headBg); color: var(--headInk); border-bottom: 5px solid var(--gold); }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+header .wrap { padding-top: 18px; padding-bottom: 14px; }
+h1 { margin: 0; font-size: 1.6rem; }
+.sub { margin: 4px 0 0; opacity: .9; }
+.bar { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 16px 0; }
+.bar p { margin: 4px 0; }
+.storeLine { font-weight: 700; }
+.storeLine.local { color: var(--warn); }
+.storeLine.drive { color: var(--ok); }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+label.f { display: flex; flex-direction: column; font-size: .9rem; color: var(--muted); flex: 1 1 220px; }
+input[type=text], textarea, select {
+  font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 8px; padding: 8px 10px; width: 100%;
+}
+textarea { min-height: 56px; resize: vertical; }
+button {
+  font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--blue);
+  background: var(--blue); color: #fff; padding: 8px 14px;
+}
+:root[data-theme="dark"] button, :root:not([data-theme="light"]) button { border-color: var(--line); }
+button.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; }
+.progress { height: 10px; background: var(--chip); border-radius: 6px; overflow: hidden; margin-top: 8px; }
+.progress > div { height: 100%; background: var(--gold); width: 0; }
+section.stage { margin: 24px 0; }
+section.stage > h2 { font-size: 1.2rem; margin: 0 0 2px; color: var(--ink); border-left: 6px solid var(--gold); padding-left: 10px; }
+.stageNote { color: var(--muted); margin: 4px 0 10px 16px; }
+.stageCount { font-size: .9rem; color: var(--muted); font-weight: 400; }
+.item { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
+.item.settled { border-left: 6px solid var(--gold); }
+.itemHead { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.ask { font-weight: 700; flex: 1 1 300px; }
+.tag { font-size: .8rem; background: var(--chip); border-radius: 999px; padding: 2px 9px; color: var(--muted); }
+.tag.late { color: var(--warn); }
+.tag.extra { color: var(--ok); }
+details { margin: 6px 0; }
+summary { cursor: pointer; color: var(--muted); }
+dl { margin: 6px 0 0; }
+dt { font-weight: 700; font-size: .9rem; margin-top: 6px; }
+dd { margin: 0 0 0 0; }
+dd ul { margin: 2px 0; padding-left: 20px; }
+.group { margin-top: 8px; }
+.groupLabel { font-size: .85rem; color: var(--muted); margin-bottom: 3px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { background: var(--chip); color: var(--ink); border: 1px solid var(--line); padding: 6px 12px; }
+.chips button[aria-pressed="true"] { background: var(--chipOn); color: var(--chipOnInk); border-color: var(--chipOn); font-weight: 700; }
+.hidden { display: none !important; }
+footer { color: var(--muted); font-size: .85rem; padding: 24px 0 40px; border-top: 1px solid var(--line); margin-top: 30px; }
+.err { color: #B00020; }
+@media (max-width: 520px) { body { font-size: 16px; } h1 { font-size: 1.35rem; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1 id="pageTitle">Project runner</h1>
+    <p class="sub" id="walkTitle">Loading</p>
+  </div>
+</header>
+<main class="wrap">
+  <div class="bar" id="storeBar">
+    <p class="storeLine local" id="storeLine">Not signed in. Answers save in this browser only. Nothing is saved to Drive.</p>
+    <div class="row">
+      <label class="f">Project label (any short name; no client data is stored in this page)
+        <input type="text" id="projectLabel" autocomplete="off" placeholder="Project label">
+      </label>
+    </div>
+    <div class="row" id="signInRow">
+      <button type="button" id="signInBtn" class="hidden">Sign in with Google to use Drive</button>
+      <span id="signInNote"></span>
+    </div>
+    <div class="row hidden" id="driveRow">
+      <label class="f">Drive folder (a folder name, or a pasted folder link)
+        <input type="text" id="driveFolder" autocomplete="off">
+      </label>
+      <button type="button" id="openDriveBtn">Open or create the project file</button>
+      <button type="button" class="ghost" id="saveDriveBtn" disabled>Save to Drive now</button>
+      <button type="button" class="ghost" id="signOutBtn">Sign out</button>
+    </div>
+    <p id="driveStatus"></p>
+    <div class="row">
+      <button type="button" class="ghost" id="openOnlyBtn" aria-pressed="false">Show open items only</button>
+      <button type="button" class="ghost" id="exportBtn">Download answers (JSON)</button>
+      <button type="button" class="ghost" id="themeBtn">Theme: auto</button>
+    </div>
+    <p id="summaryLine"></p>
+    <div class="progress"><div id="progressFill"></div></div>
+  </div>
+
+  <p id="walkIntro"></p>
+  <div id="stages"></div>
+
+  <details class="bar" id="addBox">
+    <summary>Add a project-specific item</summary>
+    <div class="row">
+      <label class="f">Stage <select id="addStage"></select></label>
+      <label class="f">Area <input type="text" id="addArea" placeholder="Sales, Operations, Finance, Management"></label>
+    </div>
+    <div class="row"><label class="f">What is needed <input type="text" id="addAsk"></label></div>
+    <div class="row"><label class="f">Why it matters <input type="text" id="addWhy"></label></div>
+    <div class="row"><button type="button" id="addBtn">Add item</button><span id="addNote"></span></div>
+  </details>
+</main>
+<footer>
+  <div class="wrap"><span id="footerText"></span></div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var CFG = null, WALK = null;
+  var state = null;           // the project data file object
+  var token = null, tokenClient = null;
+  var driveFileId = null, driveFolderId = null;
+  var openOnly = false, saveTimer = null;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function nowIso() { return new Date().toISOString(); }
+  function el(tag, attrs, text) {
+    var e = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (k === "className") e.className = attrs[k]; else e.setAttribute(k, attrs[k]);
+    });
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function safeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function safeSet(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function slug(s) { return (s || "").toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 60) || "default"; }
+
+  function emptyState(label) {
+    var s = { schemaVersion: 1, projectLabel: label || "", updatedAt: "", walks: {} };
+    s.walks[WALK.walkId] = { extraItems: [], hiddenItemIds: [], answers: {} };
+    return s;
+  }
+  function walkState() {
+    if (!state.walks) state.walks = {};
+    if (!state.walks[WALK.walkId]) state.walks[WALK.walkId] = { extraItems: [], hiddenItemIds: [], answers: {} };
+    var w = state.walks[WALK.walkId];
+    w.extraItems = Array.isArray(w.extraItems) ? w.extraItems : [];
+    w.hiddenItemIds = Array.isArray(w.hiddenItemIds) ? w.hiddenItemIds : [];
+    w.answers = (w.answers && typeof w.answers === "object") ? w.answers : {};
+    return w;
+  }
+  function localKey() { return CFG.localStoragePrefix + "." + slug($("projectLabel").value); }
+  function loadLocal() {
+    var raw = safeGet(localKey());
+    if (raw) { try { return JSON.parse(raw); } catch (e) {} }
+    return emptyState($("projectLabel").value);
+  }
+  function saveLocal() { safeSet(localKey(), JSON.stringify(state)); }
+
+  // Merge two project files item by item: the newer updatedAt wins for each answer.
+  function mergeStates(a, b) {
+    var out = JSON.parse(JSON.stringify(a));
+    var wa = (out.walks = out.walks || {});
+    Object.keys((b && b.walks) || {}).forEach(function (wid) {
+      var src = b.walks[wid] || {}, dst = wa[wid] = wa[wid] || { extraItems: [], hiddenItemIds: [], answers: {} };
+      dst.answers = dst.answers || {}; dst.extraItems = dst.extraItems || []; dst.hiddenItemIds = dst.hiddenItemIds || [];
+      Object.keys(src.answers || {}).forEach(function (id) {
+        var x = dst.answers[id], y = src.answers[id];
+        if (!x || ((y.updatedAt || "") > (x.updatedAt || ""))) dst.answers[id] = y;
+      });
+      var have = {}; dst.extraItems.forEach(function (it) { have[it.id] = true; });
+      (src.extraItems || []).forEach(function (it) { if (!have[it.id]) dst.extraItems.push(it); });
+      (src.hiddenItemIds || []).forEach(function (id) { if (dst.hiddenItemIds.indexOf(id) < 0) dst.hiddenItemIds.push(id); });
+    });
+    if (!out.projectLabel && b && b.projectLabel) out.projectLabel = b.projectLabel;
+    return out;
+  }
+
+  function allItems() {
+    var w = walkState();
+    var hidden = {}; w.hiddenItemIds.forEach(function (id) { hidden[id] = true; });
+    var list = WALK.items.filter(function (it) { return !hidden[it.id]; });
+    w.extraItems.forEach(function (it) {
+      if (it && it.id && it.stage && it.ask) list.push(Object.assign({ isExtra: true }, it));
+    });
+    return list;
+  }
+  function answerFor(id) {
+    var w = walkState();
+    return w.answers[id] || { whoGathers: "", available: "", note: "", updatedAt: "" };
+  }
+  function setAnswer(id, field, value) {
+    var w = walkState();
+    var a = Object.assign({}, answerFor(id));
+    a[field] = value; a.updatedAt = nowIso();
+    w.answers[id] = a;
+    state.updatedAt = a.updatedAt;
+    persist();
+  }
+  function persist() {
+    saveLocal();
+    if (token && driveFileId) {
+      $("driveStatus").textContent = "Unsaved changes; saving to Drive shortly.";
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveDrive, 1500);
+    }
+  }
+
+  function chipGroup(label, options, current, onPick) {
+    var g = el("div", { className: "group" });
+    g.appendChild(el("div", { className: "groupLabel" }, label));
+    var c = el("div", { className: "chips", role: "group", "aria-label": label });
+    options.forEach(function (o) {
+      var b = el("button", { type: "button", "data-value": o.id, "aria-pressed": String(o.id === current) }, o.label);
+      b.addEventListener("click", function () {
+        var v = (b.getAttribute("aria-pressed") === "true") ? "" : o.id;   // a second click clears it
+        Array.prototype.forEach.call(c.children, function (x) { x.setAttribute("aria-pressed", String(x.getAttribute("data-value") === v && v !== "")); });
+        onPick(v);
+      });
+      c.appendChild(b);
+    });
+    g.appendChild(c);
+    return g;
+  }
+
+  function render() {
+    var root = $("stages"); root.textContent = "";
+    var items = allItems(), total = 0, settled = 0;
+    WALK.stages.forEach(function (st) {
+      var its = items.filter(function (it) { return it.stage === st.id; });
+      var sec = el("section", { className: "stage", "data-stage": st.id });
+      var h = el("h2", null, st.label + " ");
+      var done = its.filter(function (it) { return !!answerFor(it.id).available; }).length;
+      h.appendChild(el("span", { className: "stageCount" }, "(" + done + " of " + its.length + " settled)"));
+      sec.appendChild(h);
+      if (st.note) sec.appendChild(el("p", { className: "stageNote" }, st.note));
+      its.forEach(function (it) {
+        var a = answerFor(it.id);
+        total++; if (a.available) settled++;
+        var card = el("div", { className: "item" + (a.available ? " settled" : ""), "data-item": it.id });
+        if (openOnly && a.available) card.classList.add("hidden");
+        var head = el("div", { className: "itemHead" });
+        head.appendChild(el("span", { className: "ask" }, it.ask));
+        if (it.area) head.appendChild(el("span", { className: "tag" }, it.area));
+        if (it.oftenLate) head.appendChild(el("span", { className: "tag late" }, "Often late"));
+        if (it.isExtra) head.appendChild(el("span", { className: "tag extra" }, "Project item"));
+        card.appendChild(head);
+        var det = el("details"); det.appendChild(el("summary", null, "Why, what form, and how to check it"));
+        var dl = el("dl");
+        [["Why it matters", it.why], ["Period", it.period], ["Best form", it.bestForm],
+         ["Who usually has it", it.whoUsuallyHasIt], ["Verify by", it.verifyBy]].forEach(function (p) {
+          if (!p[1]) return; dl.appendChild(el("dt", null, p[0])); dl.appendChild(el("dd", null, p[1]));
+        });
+        if (it.alsoFine && it.alsoFine.length) {
+          dl.appendChild(el("dt", null, "Also fine"));
+          var dd = el("dd"), ul = el("ul");
+          it.alsoFine.forEach(function (t) { ul.appendChild(el("li", null, t)); });
+          dd.appendChild(ul); dl.appendChild(dd);
+        }
+        det.appendChild(dl); card.appendChild(det);
+        card.appendChild(chipGroup("Who gathers it",
+          CFG.gathererOptions.map(function (n) { return { id: n, label: n }; }), a.whoGathers,
+          function (v) { setAnswer(it.id, "whoGathers", v); }));
+        card.appendChild(chipGroup("Available", WALK.statusOptions, a.available,
+          function (v) { setAnswer(it.id, "available", v); refreshCounts(); }));
+        var nl = el("label", { className: "f group" }, "Note");
+        var ta = el("textarea", { "aria-label": "Note for: " + it.ask, maxlength: "1000" });
+        ta.value = a.note || "";
+        ta.addEventListener("input", function () { setAnswer(it.id, "note", ta.value); });
+        nl.appendChild(ta); card.appendChild(nl);
+        sec.appendChild(card);
+      });
+      root.appendChild(sec);
+    });
+    updateSummary(total, settled);
+  }
+  function refreshCounts() {
+    // Re-render keeps counts, the settled border and the open-only filter in step.
+    var y = window.scrollY; render(); window.scrollTo(0, y);
+  }
+  function updateSummary(total, settled) {
+    $("summaryLine").textContent = settled + " of " + total + " items settled.";
+    $("progressFill").style.width = (total ? Math.round(100 * settled / total) : 0) + "%";
+  }
+
+  function setStoreLine() {
+    var line = $("storeLine");
+    if (token && driveFileId) {
+      line.className = "storeLine drive";
+      line.textContent = "Signed in. Answers save to the project file in Drive, and to this browser.";
+    } else if (token) {
+      line.className = "storeLine local";
+      line.textContent = "Signed in, but no project file is open yet. Answers save in this browser only. Nothing is saved to Drive until a project file is opened.";
+    } else {
+      line.className = "storeLine local";
+      line.textContent = "Not signed in. Answers save in this browser only. Nothing is saved to Drive.";
+    }
+  }
+
+  // ------------------------------------------------------------- Drive --
+  var DRIVE = "https://www.googleapis.com/drive/v3/files";
+  var UPLOAD = "https://www.googleapis.com/upload/drive/v3/files";
+  function api(url, opts) {
+    opts = opts || {}; opts.headers = Object.assign({ Authorization: "Bearer " + token }, opts.headers || {});
+    return fetch(url, opts).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error("Drive answered " + r.status + ": " + t.slice(0, 200)); });
+      return r;
+    });
+  }
+  function q(s) { return s.replace(/\\/g, "\\\\").replace(/'/g, "\\'"); }
+  function folderIdFromInput(v) {
+    var m = /\/folders\/([A-Za-z0-9_-]{10,})/.exec(v) || /[?&]id=([A-Za-z0-9_-]{10,})/.exec(v);
+    return m ? m[1] : null;
+  }
+  function findOrCreateFolder(v) {
+    var id = folderIdFromInput(v);
+    if (id) return Promise.resolve(id);
+    var name = v || CFG.driveFolderNameDefault;
+    var query = "name='" + q(name) + "' and mimeType='application/vnd.google-apps.folder' and trashed=false";
+    return api(DRIVE + "?fields=files(id,name)&q=" + encodeURIComponent(query)).then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j.files && j.files.length) return j.files[0].id;
+        return api(DRIVE + "?fields=id", { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: name, mimeType: "application/vnd.google-apps.folder" }) })
+          .then(function (r) { return r.json(); }).then(function (j2) { return j2.id; });
+      });
+  }
+  function fileName() { return CFG.projectFilePrefix + slug($("projectLabel").value) + ".json"; }
+  function openDrive() {
+    if (!$("projectLabel").value.trim()) { $("driveStatus").textContent = "Type a project label first; it names the file."; return; }
+    $("driveStatus").textContent = "Opening the project file in Drive.";
+    findOrCreateFolder($("driveFolder").value.trim()).then(function (fid) {
+      driveFolderId = fid;
+      var query = "name='" + q(fileName()) + "' and '" + q(fid) + "' in parents and trashed=false";
+      return api(DRIVE + "?fields=files(id,name,modifiedTime)&q=" + encodeURIComponent(query)).then(function (r) { return r.json(); });
+    }).then(function (j) {
+      if (j.files && j.files.length) {
+        driveFileId = j.files[0].id;
+        return api(DRIVE + "/" + driveFileId + "?alt=media").then(function (r) { return r.json(); })
+          .then(function (remote) { state = mergeStates(remote, state); return saveDrive(); });
+      }
+      return createDriveFile();
+    }).then(function () {
+      setStoreLine(); $("saveDriveBtn").disabled = false; render();
+      $("driveStatus").textContent = "Project file " + fileName() + " is open in Drive.";
+    }).catch(function (e) { $("driveStatus").textContent = "Drive did not open: " + e.message; setStoreLine(); });
+  }
+  function createDriveFile() {
+    var boundary = "runnerBoundary" + Date.now();
+    var meta = { name: fileName(), mimeType: "application/json", parents: [driveFolderId] };
+    var body = "--" + boundary + "\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n" + JSON.stringify(meta) +
+      "\r\n--" + boundary + "\r\nContent-Type: application/json\r\n\r\n" + JSON.stringify(state, null, 1) +
+      "\r\n--" + boundary + "--";
+    return api(UPLOAD + "?uploadType=multipart&fields=id", { method: "POST",
+      headers: { "Content-Type": "multipart/related; boundary=" + boundary }, body: body })
+      .then(function (r) { return r.json(); }).then(function (j) { driveFileId = j.id; });
+  }
+  function saveDrive() {
+    if (!token || !driveFileId) return Promise.resolve();
+    // Read first and merge, so two people working the same file do not overwrite each other.
+    return api(DRIVE + "/" + driveFileId + "?alt=media").then(function (r) { return r.json(); })
+      .then(function (remote) {
+        state = mergeStates(state, remote);
+        state.updatedAt = nowIso();
+        return api(UPLOAD + "/" + driveFileId + "?uploadType=media", { method: "PATCH",
+          headers: { "Content-Type": "application/json" }, body: JSON.stringify(state, null, 1) });
+      }).then(function () {
+        saveLocal();
+        $("driveStatus").textContent = "Saved to Drive at " + new Date().toLocaleTimeString() + ".";
+      }).catch(function (e) { $("driveStatus").textContent = "Not saved to Drive: " + e.message + " Answers are still in this browser."; });
+  }
+
+  function setupGoogle() {
+    if (!CFG.googleClientId) {
+      $("signInNote").textContent = "Google sign-in is not set up for this copy of the page.";
+      return;
+    }
+    var s = document.createElement("script");
+    s.src = "https://accounts.google.com/gsi/client"; s.async = true;
+    s.onload = function () {
+      tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: CFG.googleClientId, scope: CFG.driveScope,
+        callback: function (resp) {
+          if (resp.error) { $("signInNote").textContent = "Sign-in did not finish: " + resp.error; return; }
+          token = resp.access_token;
+          $("signInBtn").classList.add("hidden"); $("driveRow").classList.remove("hidden");
+          $("signInNote").textContent = ""; setStoreLine();
+        }
+      });
+      $("signInBtn").classList.remove("hidden");
+    };
+    s.onerror = function () { $("signInNote").textContent = "The Google sign-in script did not load. Answers save in this browser only."; };
+    document.head.appendChild(s);
+  }
+
+  // ------------------------------------------------------------ wiring --
+  function wire() {
+    var currentKey = localKey();
+    $("projectLabel").addEventListener("change", function () {
+      // Only switch projects when the key really changed; a re-render on every blur
+      // would swallow the click that caused the blur.
+      if (localKey() === currentKey) { state.projectLabel = $("projectLabel").value; return; }
+      currentKey = localKey();
+      driveFileId = null; $("saveDriveBtn").disabled = true;
+      safeSet(CFG.localStoragePrefix + ".lastProject", $("projectLabel").value);
+      state = loadLocal(); state.projectLabel = $("projectLabel").value; setStoreLine(); render();
+    });
+    $("signInBtn").addEventListener("click", function () { if (tokenClient) tokenClient.requestAccessToken(); });
+    $("signOutBtn").addEventListener("click", function () {
+      if (token && window.google) google.accounts.oauth2.revoke(token, function () {});
+      token = null; driveFileId = null; $("saveDriveBtn").disabled = true;
+      $("driveRow").classList.add("hidden"); $("signInBtn").classList.remove("hidden");
+      $("driveStatus").textContent = ""; setStoreLine();
+    });
+    $("openDriveBtn").addEventListener("click", openDrive);
+    $("saveDriveBtn").addEventListener("click", function () { clearTimeout(saveTimer); saveDrive(); });
+    $("openOnlyBtn").addEventListener("click", function () {
+      openOnly = !openOnly; $("openOnlyBtn").setAttribute("aria-pressed", String(openOnly));
+      $("openOnlyBtn").textContent = openOnly ? "Show all items" : "Show open items only"; render();
+    });
+    $("exportBtn").addEventListener("click", function () {
+      var blob = new Blob([JSON.stringify(state, null, 1)], { type: "application/json" });
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = fileName(); document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    });
+    var themes = ["auto", "light", "dark"];
+    var t = safeGet(CFG.localStoragePrefix + ".theme") || "auto";
+    function applyTheme() {
+      if (t === "auto") document.documentElement.removeAttribute("data-theme");
+      else document.documentElement.setAttribute("data-theme", t);
+      $("themeBtn").textContent = "Theme: " + t;
+    }
+    applyTheme();
+    $("themeBtn").addEventListener("click", function () {
+      t = themes[(themes.indexOf(t) + 1) % themes.length]; safeSet(CFG.localStoragePrefix + ".theme", t); applyTheme();
+    });
+    var sel = $("addStage");
+    WALK.stages.forEach(function (st) { var o = el("option", { value: st.id }, st.label); sel.appendChild(o); });
+    $("addBtn").addEventListener("click", function () {
+      var ask = $("addAsk").value.trim();
+      if (!ask) { $("addNote").textContent = "Type what is needed first."; return; }
+      var w = walkState();
+      w.extraItems.push({ id: "extra" + Date.now().toString(36), stage: sel.value, area: $("addArea").value.trim(),
+        ask: ask, why: $("addWhy").value.trim(), oftenLate: false, alsoFine: [], addedAt: nowIso() });
+      $("addAsk").value = ""; $("addWhy").value = ""; $("addNote").textContent = "Added.";
+      state.updatedAt = nowIso(); persist(); render();
+    });
+  }
+
+  function boot() {
+    fetch("runner_config.json", { cache: "no-store" }).then(function (r) { return r.json(); })
+      .then(function (cfg) {
+        CFG = cfg;
+        document.title = cfg.pageTitle || "Project runner";
+        $("pageTitle").textContent = cfg.pageTitle || "Project runner";
+        $("footerText").textContent = cfg.footerText || "";
+        $("driveFolder").value = cfg.driveFolderNameDefault || "";
+        var walkRef = (new URLSearchParams(location.search)).get("walk");
+        var w = cfg.walks.filter(function (x) { return x.id === walkRef; })[0] || cfg.walks[0];
+        return fetch(w.file, { cache: "no-store" }).then(function (r) { return r.json(); });
+      })
+      .then(function (walk) {
+        WALK = walk;
+        $("walkTitle").textContent = walk.title;
+        $("walkIntro").textContent = walk.intro || "";
+        $("projectLabel").value = safeGet(CFG.localStoragePrefix + ".lastProject") || "";
+        state = loadLocal();
+        wire(); setStoreLine(); render(); setupGoogle();
+      })
+      .catch(function (e) {
+        $("walkTitle").textContent = "";
+        var p = el("p", { className: "err" }, "The walk did not load (" + e.message + "). The page must be served over http or https, not opened as a file.");
+        $("stages").appendChild(p);
+      });
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
