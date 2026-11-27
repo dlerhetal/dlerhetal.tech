@@ -2,7 +2,7 @@
   "configVersion": 1,
   "pageTitle": "Project runner",
   "footerText": "Prepared by Dale Linn",
-  "googleClientId": "",
+  "googleClientId": "678323087589-0l60jp0eoutkbcfc5l9t7764ankev7s5.apps.googleusercontent.com",
   "driveScope": "https://www.googleapis.com/auth/drive.file",
   "driveFolderNameDefault": "Project runner",
   "projectFilePrefix": "runner_",
