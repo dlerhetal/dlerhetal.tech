@@ -42,7 +42,13 @@ To add another walk: drop a new JSON file of the same shape in `walks/`, add it 
   on every change saves to Drive about a second and a half after the last edit, and to the browser.
 - Before every save the page re-reads the Drive file and merges item by item; for each item the
   answer with the newer `updatedAt` wins. Two people working the same file do not erase each other.
-- **Download answers (JSON)** saves the current project file to the computer at any time.
+- **Export project file (JSON)** saves the current project file to the computer at any time.
+- **Import a project file (JSON)** loads a project file from the computer (for example a seed
+  prepared on the laptop). It switches to the project the file names, merges with the
+  same rules as a Drive save (newer `updatedAt` wins, nothing is dropped), saves to this browser,
+  and, when signed in, saves to the Drive project file (opening or creating it first). This is
+  the way to bring in a file made outside the page: under `drive.file` the page cannot see a file
+  uploaded to Drive by hand.
 
 ## The Drive data file shape
 
