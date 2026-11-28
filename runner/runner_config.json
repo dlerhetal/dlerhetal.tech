@@ -8,6 +8,9 @@
   "projectFilePrefix": "runner_",
   "localStoragePrefix": "projectRunner",
   "gathererOptions": ["Dale", "Client"],
+  "udeAreas": ["Sales", "Operations", "Collections", "Finance", "Management"],
+  "salesArea": "Sales",
+  "areaOrderWhenSalesOff": ["Operations", "Collections", "Sales", "Finance", "Management"],
   "walks": [
     {"id": "recordsWalk", "file": "walks/records_walk.json"}
   ]

@@ -88,6 +88,55 @@ One file per project. Field names are plain camelCase.
 - `hiddenItemIds`: generic items this project leaves out entirely. Edited in the file, not the page
   (in the page, mark an item "Not applicable" instead, which keeps the record).
 
+## The UDE list and the sales first switch
+
+Below the walk sits the **UDE list** step. A UDE is something that keeps happening and costs money;
+time counts, because time is paid for.
+
+- Each UDE has `area` (one of `udeAreas` in `runner_config.json`), `problem`, `moneyPath` (how it
+  costs money), `dollarsPerYear`, `owner` and `note`. Add one in the "Add a UDE" box; each card has
+  **Edit** and **Archive**. Archive only sets `archived: true`; nothing is ever deleted. **Show
+  archived** brings archived cards back into view, with a **Restore** button.
+- A UDE with an empty `moneyPath` shows as **"UDA (no money path yet)"**. It is listed but gets no
+  rank and is left out of every dollar total until a money path is typed.
+- **Sales first is ON by default** for every project. While it is on, every Sales UDE ranks first,
+  then the other areas in `udeAreas` order, and `dollarsPerYear` high to low inside each area. Each
+  ranked card shows its rank number. A meter shows each area's share of the ranked dollars; when
+  sales is under half, a note says so, and says the page will not flip the switch.
+- **"Sales is not the constraint"** flips it off. It refuses without a one-line reason in the box
+  above it ("Type the one-line reason first. The switch did not move."). With a reason, it opens the
+  area order picker, prefilled from `areaOrderWhenSalesOff`; move areas with Up and Down, then
+  confirm. Every UDE is then ranked by that order. The banner reads "Sales first is OFF since
+  <date>. Reason: <reason>". While off, **Edit the area order** changes the order again.
+- **Turn sales first back on** restores the sales first ranking. Every flip, either direction, adds
+  an entry to `salesFirstHistory` (shown under "Switch history").
+- The area list (`udeAreas`), which area is sales (`salesArea`) and the off order
+  (`areaOrderWhenSalesOff`) live in `runner_config.json`, never in code. The walk's "Area"
+  placeholder comes from `udeAreas` too.
+
+These fields live in the same project file as the walk answers (browser and Drive), at the top level:
+
+```json
+{
+  "udes": [
+    {
+      "id": "udeAbc123", "area": "Operations", "problem": "What keeps happening",
+      "moneyPath": "How it costs money", "dollarsPerYear": 0, "owner": "", "note": "",
+      "archived": false, "archivedAt": "",
+      "createdAt": "2026-11-28T15:04:05.000Z", "updatedAt": "2026-11-28T15:04:05.000Z"
+    }
+  ],
+  "salesFirst": { "on": true, "offDate": "", "reason": "", "areaOrder": ["Operations", "Collections", "Sales", "Finance", "Management"], "updatedAt": "" },
+  "salesFirstHistory": [
+    { "id": "flipAbc", "at": "2026-11-28T15:04:05.000Z", "date": "2026-11-28", "action": "off", "reason": "One line", "areaOrder": ["Operations", "Collections", "Sales", "Finance", "Management"] }
+  ]
+}
+```
+
+Merge rules on every Drive save: UDEs merge by `id` and the later `updatedAt` wins; the switch takes
+whichever `salesFirst` has the later `updatedAt`; history keeps every entry from both sides. A
+project file saved before this step existed loads with an empty list and sales first ON.
+
 ## Google sign-in setup (one time per OAuth client)
 
 1. In the Google Cloud console: APIs and Services, Library, enable **Google Drive API**.

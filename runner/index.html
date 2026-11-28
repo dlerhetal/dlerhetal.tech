@@ -54,7 +54,7 @@ h1 { margin: 0; font-size: 1.6rem; }
 .storeLine.drive { color: var(--ok); }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
 label.f { display: flex; flex-direction: column; font-size: .9rem; color: var(--muted); flex: 1 1 220px; }
-input[type=text], textarea, select {
+input[type=text], input[type=number], textarea, select {
   font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
   border-radius: 8px; padding: 8px 10px; width: 100%;
 }
@@ -91,8 +91,26 @@ dd ul { margin: 2px 0; padding-left: 20px; }
 .chips button { background: var(--chip); color: var(--ink); border: 1px solid var(--line); padding: 6px 12px; }
 .chips button[aria-pressed="true"] { background: var(--chipOn); color: var(--chipOnInk); border-color: var(--chipOn); font-weight: 700; }
 .hidden { display: none !important; }
+.bar a { color: var(--ink); }
 footer { color: var(--muted); font-size: .85rem; padding: 24px 0 40px; border-top: 1px solid var(--line); margin-top: 30px; }
 .err { color: #B00020; }
+.muted { color: var(--muted); }
+#udeStep > h2 { font-size: 1.2rem; margin: 0 0 2px; border-left: 6px solid var(--gold); padding-left: 10px; }
+.banner { font-weight: 700; border-radius: 8px; padding: 8px 12px; margin: 10px 0; background: var(--chip); border-left: 6px solid var(--gold); }
+.banner.off { border-left-color: var(--warn); color: var(--warn); }
+.rank { font-weight: 700; background: var(--chipOn); color: var(--chipOnInk); border-radius: 999px; padding: 1px 10px; }
+.item.uda { border-style: dashed; }
+.item.archivedUde { opacity: .65; }
+.picker { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin: 8px 0; background: var(--bg); }
+.picker ol { margin: 6px 0; padding-left: 24px; }
+.picker li { margin: 4px 0; }
+.picker li span { display: inline-block; min-width: 130px; font-weight: 700; }
+.picker li button { padding: 2px 10px; margin-left: 4px; }
+.mrow { display: grid; grid-template-columns: 110px 1fr 170px; gap: 8px; align-items: center; margin: 4px 0; font-size: .9rem; }
+.mrow.sales .k { font-weight: 700; }
+.mtrack { height: 10px; background: var(--chip); border-radius: 6px; overflow: hidden; }
+.mfill { height: 100%; background: var(--gold); width: 0; }
+@media (max-width: 520px) { .mrow { grid-template-columns: 90px 1fr; } .mrow .muted { grid-column: 1 / -1; } }
 @media (max-width: 520px) { body { font-size: 16px; } h1 { font-size: 1.35rem; } }
 </style>
 </head>
@@ -128,6 +146,7 @@ footer { color: var(--muted); font-size: .85rem; padding: 24px 0 40px; border-to
       <button type="button" class="ghost" id="openOnlyBtn" aria-pressed="false">Show open items only</button>
       <button type="button" class="ghost" id="exportBtn">Download answers (JSON)</button>
       <button type="button" class="ghost" id="themeBtn">Theme: auto</button>
+      <a href="#udeStep">Go to the UDE list</a>
     </div>
     <p id="summaryLine"></p>
     <div class="progress"><div id="progressFill"></div></div>
@@ -140,12 +159,51 @@ footer { color: var(--muted); font-size: .85rem; padding: 24px 0 40px; border-to
     <summary>Add a project-specific item</summary>
     <div class="row">
       <label class="f">Stage <select id="addStage"></select></label>
-      <label class="f">Area <input type="text" id="addArea" placeholder="Sales, Operations, Finance, Management"></label>
+      <label class="f">Area <input type="text" id="addArea" placeholder="Area"></label>
     </div>
     <div class="row"><label class="f">What is needed <input type="text" id="addAsk"></label></div>
     <div class="row"><label class="f">Why it matters <input type="text" id="addWhy"></label></div>
     <div class="row"><button type="button" id="addBtn">Add item</button><span id="addNote"></span></div>
   </details>
+
+  <section class="bar" id="udeStep">
+    <h2>UDE list</h2>
+    <p class="stageNote">A UDE is something that keeps happening and costs money. Time counts, because time is paid for. An entry with no money path yet is a UDA: it is listed, but not ranked and not counted in the dollars.</p>
+    <div class="banner" id="sfBanner">Sales first is ON</div>
+    <label class="f" id="sfReasonLabel">One-line reason sales is not the constraint (required to switch)
+      <input type="text" id="sfReason" maxlength="300" autocomplete="off">
+    </label>
+    <div class="row">
+      <button type="button" id="sfBtn">Sales is not the constraint</button>
+      <button type="button" class="ghost hidden" id="sfEditOrderBtn">Edit the area order</button>
+    </div>
+    <p class="muted" id="sfMsg"></p>
+    <div class="picker hidden" id="sfPicker">
+      <p id="sfPickerHint"></p>
+      <ol id="sfPickerList"></ol>
+      <div class="row">
+        <button type="button" id="sfConfirmBtn">Confirm</button>
+        <button type="button" class="ghost" id="sfCancelBtn">Cancel</button>
+      </div>
+    </div>
+    <div id="udeMeter"></div>
+    <p id="udeShare"></p>
+    <p class="banner off hidden" id="udeSuggest"></p>
+    <details id="sfHistoryBox">
+      <summary id="sfHistorySummary">Switch history (0)</summary>
+      <ul id="sfHistoryList"></ul>
+    </details>
+    <details class="bar" id="udeAddBox" open>
+      <summary>Add a UDE</summary>
+      <div id="udeAddForm"></div>
+      <div class="row"><button type="button" id="udeAddBtn">Add UDE</button><span id="udeAddNote"></span></div>
+    </details>
+    <div class="row">
+      <button type="button" class="ghost" id="udeArchivedBtn" aria-pressed="false">Show archived</button>
+      <span class="muted" id="udeTotals"></span>
+    </div>
+    <div id="udeList"></div>
+  </section>
 </main>
 <footer>
   <div class="wrap"><span id="footerText"></span></div>
@@ -174,9 +232,40 @@ footer { color: var(--muted); font-size: .85rem; padding: 24px 0 40px; border-to
   function safeSet(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
   function slug(s) { return (s || "").toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 60) || "default"; }
 
+  function today() {
+    var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; };
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+  function newId(prefix) { return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function udeAreas() { return (CFG.udeAreas && CFG.udeAreas.length) ? CFG.udeAreas.slice() : []; }
+  function salesArea() { return CFG.salesArea || udeAreas()[0] || ""; }
+  function configOffOrder() { return completeOrder(CFG.areaOrderWhenSalesOff || udeAreas()); }
+  // Every configured area exactly once: the given order first, then any area it left out.
+  function completeOrder(order) {
+    var areas = udeAreas(), out = [];
+    (Array.isArray(order) ? order : []).forEach(function (a) { if (areas.indexOf(a) >= 0 && out.indexOf(a) < 0) out.push(a); });
+    areas.forEach(function (a) { if (out.indexOf(a) < 0) out.push(a); });
+    return out;
+  }
+  function defaultSalesFirst() { return { on: true, offDate: "", reason: "", areaOrder: configOffOrder(), updatedAt: "" }; }
+
   function emptyState(label) {
     var s = { schemaVersion: 1, projectLabel: label || "", updatedAt: "", walks: {} };
     s.walks[WALK.walkId] = { extraItems: [], hiddenItemIds: [], answers: {} };
+    s.udes = []; s.salesFirst = defaultSalesFirst(); s.salesFirstHistory = [];
+    return s;
+  }
+  // Older project files have no UDE fields; they load with an empty list and sales first ON.
+  function normalizeState(s) {
+    if (!s || typeof s !== "object") return emptyState("");
+    s.udes = Array.isArray(s.udes) ? s.udes.filter(function (u) { return u && u.id; }) : [];
+    var sf = (s.salesFirst && typeof s.salesFirst === "object") ? s.salesFirst : {};
+    s.salesFirst = {
+      on: sf.on !== false, offDate: sf.offDate || "", reason: sf.reason || "",
+      areaOrder: (Array.isArray(sf.areaOrder) && sf.areaOrder.length) ? completeOrder(sf.areaOrder) : configOffOrder(),
+      updatedAt: sf.updatedAt || ""
+    };
+    s.salesFirstHistory = Array.isArray(s.salesFirstHistory) ? s.salesFirstHistory.filter(function (h) { return h && h.id; }) : [];
     return s;
   }
   function walkState() {
@@ -191,7 +280,7 @@ footer { color: var(--muted); font-size: .85rem; padding: 24px 0 40px; border-to
   function localKey() { return CFG.localStoragePrefix + "." + slug($("projectLabel").value); }
   function loadLocal() {
     var raw = safeGet(localKey());
-    if (raw) { try { return JSON.parse(raw); } catch (e) {} }
+    if (raw) { try { return normalizeState(JSON.parse(raw)); } catch (e) {} }
     return emptyState($("projectLabel").value);
   }
   function saveLocal() { safeSet(localKey(), JSON.stringify(state)); }
@@ -212,6 +301,22 @@ footer { color: var(--muted); font-size: .85rem; padding: 24px 0 40px; border-to
       (src.hiddenItemIds || []).forEach(function (id) { if (dst.hiddenItemIds.indexOf(id) < 0) dst.hiddenItemIds.push(id); });
     });
     if (!out.projectLabel && b && b.projectLabel) out.projectLabel = b.projectLabel;
+    // UDEs merge by id; the later updatedAt wins. Nothing is ever dropped (archive is a flag).
+    out = normalizeState(out);
+    var at = {}; out.udes.forEach(function (u, i) { at[u.id] = i; });
+    ((b && Array.isArray(b.udes)) ? b.udes : []).forEach(function (u) {
+      if (!u || !u.id) return;
+      if (!(u.id in at)) { at[u.id] = out.udes.length; out.udes.push(u); }
+      else if ((u.updatedAt || "") > (out.udes[at[u.id]].updatedAt || "")) out.udes[at[u.id]] = u;
+    });
+    // The switch: the later updatedAt wins. History: every entry from both sides, by id.
+    if (b && b.salesFirst && ((b.salesFirst.updatedAt || "") > (out.salesFirst.updatedAt || "")))
+      out.salesFirst = normalizeState({ salesFirst: JSON.parse(JSON.stringify(b.salesFirst)) }).salesFirst;
+    var seen = {}; out.salesFirstHistory.forEach(function (h) { seen[h.id] = true; });
+    ((b && Array.isArray(b.salesFirstHistory)) ? b.salesFirstHistory : []).forEach(function (h) {
+      if (h && h.id && !seen[h.id]) { seen[h.id] = true; out.salesFirstHistory.push(h); }
+    });
+    out.salesFirstHistory.sort(function (x, y) { return (x.at || "") < (y.at || "") ? -1 : ((x.at || "") > (y.at || "") ? 1 : 0); });
     return out;
   }
 
@@ -262,7 +367,8 @@ footer { color: var(--muted); font-size: .85rem; padding: 24px 0 40px; border-to
     return g;
   }
 
-  function render() {
+  function render() { renderWalk(); renderUdes(); }
+  function renderWalk() {
     var root = $("stages"); root.textContent = "";
     var items = allItems(), total = 0, settled = 0;
     WALK.stages.forEach(function (st) {
@@ -315,7 +421,7 @@ footer { color: var(--muted); font-size: .85rem; padding: 24px 0 40px; border-to
   }
   function refreshCounts() {
     // Re-render keeps counts, the settled border and the open-only filter in step.
-    var y = window.scrollY; render(); window.scrollTo(0, y);
+    var y = window.scrollY; renderWalk(); window.scrollTo(0, y);
   }
   function updateSummary(total, settled) {
     $("summaryLine").textContent = settled + " of " + total + " items settled.";
@@ -334,6 +440,224 @@ footer { color: var(--muted); font-size: .85rem; padding: 24px 0 40px; border-to
       line.className = "storeLine local";
       line.textContent = "Not signed in. Answers save in this browser only. Nothing is saved to Drive.";
     }
+  }
+
+  // ---------------------------------------------------------- UDE list --
+  var showArchived = false, picker = null, editingId = null, addForm = null;
+  function isUda(u) { return !String(u.moneyPath || "").trim(); }
+  function dollars(v) { var n = Number(String(v == null ? "" : v).replace(/[^0-9.]/g, "")); return isFinite(n) && n > 0 ? n : 0; }
+  function fmtMoney(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  function areaOrderNow() {
+    var sa = salesArea();
+    if (state.salesFirst.on) return [sa].concat(udeAreas().filter(function (a) { return a !== sa; }));
+    return completeOrder(state.salesFirst.areaOrder);
+  }
+  // Ranked list: no archived entries, no UDAs. Area order first, then dollars a year, high to low.
+  function rankedUdes() {
+    var order = areaOrderNow();
+    function ix(a) { var i = order.indexOf(a); return i < 0 ? order.length : i; }
+    return state.udes.filter(function (u) { return !u.archived && !isUda(u); }).sort(function (x, y) {
+      var d = ix(x.area) - ix(y.area); if (d) return d;
+      d = dollars(y.dollarsPerYear) - dollars(x.dollarsPerYear); if (d) return d;
+      return (x.createdAt || "") < (y.createdAt || "") ? -1 : 1;
+    });
+  }
+  function udeShare(list) {
+    var by = {}, total = 0, sa = salesArea();
+    udeAreas().forEach(function (a) { by[a] = 0; });
+    list.forEach(function (u) { var v = dollars(u.dollarsPerYear); by[u.area] = (by[u.area] || 0) + v; total += v; });
+    var pct = total > 0 ? Math.round(100 * (by[sa] || 0) / total) : null;
+    return { by: by, total: total, salesPct: pct, underHalf: total > 0 && (by[sa] || 0) / total < 0.5 };
+  }
+  function udeForm(v, prefix) {
+    var wrap = el("div"), f = {};
+    function field(key, label, tag, extra) {
+      var l = el("label", { className: "f" }, label);
+      var i = el(tag, Object.assign({ id: prefix + key, autocomplete: "off" }, extra || {}));
+      if (tag !== "select") i.value = v[key] == null ? "" : String(v[key]);
+      l.appendChild(i); f[key] = i; return l;
+    }
+    var r1 = el("div", { className: "row" });
+    var areaL = field("area", "Area", "select");
+    var opts = udeAreas(); if (v.area && opts.indexOf(v.area) < 0) opts.push(v.area);
+    opts.forEach(function (a) { f.area.appendChild(el("option", { value: a }, a)); });
+    f.area.value = v.area || salesArea();
+    r1.appendChild(areaL);
+    r1.appendChild(field("dollarsPerYear", "Dollars per year", "input", { type: "number", min: "0", step: "1", inputmode: "numeric" }));
+    wrap.appendChild(r1);
+    [["problem", "The problem (what keeps happening)", "input", { type: "text", maxlength: "300" }],
+     ["moneyPath", "Money path (how it costs money; time counts). Leave it empty and the entry stays a UDA.", "input", { type: "text", maxlength: "300" }],
+     ["owner", "Owner", "input", { type: "text", maxlength: "120" }],
+     ["note", "Note", "textarea", { maxlength: "1000" }]].forEach(function (p) {
+      var r = el("div", { className: "row" }); r.appendChild(field(p[0], p[1], p[2], p[3])); wrap.appendChild(r);
+    });
+    return { wrap: wrap, read: function () {
+      return { area: f.area.value, problem: f.problem.value.trim(), moneyPath: f.moneyPath.value.trim(),
+        dollarsPerYear: dollars(f.dollarsPerYear.value), owner: f.owner.value.trim(), note: f.note.value.trim() };
+    } };
+  }
+  function touch() { state.updatedAt = nowIso(); persist(); }
+  function udeCard(u, rankNo) {
+    var uda = isUda(u);
+    var card = el("div", { className: "item" + (uda ? " uda" : "") + (u.archived ? " archivedUde" : ""), "data-ude": u.id });
+    var head = el("div", { className: "itemHead" });
+    if (rankNo) head.appendChild(el("span", { className: "rank" }, "#" + rankNo));
+    head.appendChild(el("span", { className: "ask" }, u.problem || "(no problem typed)"));
+    head.appendChild(el("span", { className: "tag" }, u.area || "No area"));
+    if (uda) head.appendChild(el("span", { className: "tag late" }, "UDA (no money path yet)"));
+    if (u.archived) head.appendChild(el("span", { className: "tag" }, "Archived"));
+    card.appendChild(head);
+    var dl = el("dl");
+    [["Money path", u.moneyPath || "None yet"],
+     ["Dollars per year", uda ? "Not counted until there is a money path" : fmtMoney(dollars(u.dollarsPerYear))],
+     ["Owner", u.owner], ["Note", u.note]].forEach(function (p) {
+      if (!p[1]) return; dl.appendChild(el("dt", null, p[0])); dl.appendChild(el("dd", null, p[1]));
+    });
+    card.appendChild(dl);
+    var row = el("div", { className: "row" });
+    var editBtn = el("button", { type: "button", className: "ghost", "data-act": "edit" }, editingId === u.id ? "Close edit" : "Edit");
+    editBtn.addEventListener("click", function () { editingId = editingId === u.id ? null : u.id; renderUdes(); });
+    var arcBtn = el("button", { type: "button", className: "ghost", "data-act": "archive" }, u.archived ? "Restore" : "Archive");
+    arcBtn.addEventListener("click", function () {
+      u.archived = !u.archived; u.archivedAt = u.archived ? nowIso() : ""; u.updatedAt = nowIso();
+      touch(); renderUdes();
+    });
+    row.appendChild(editBtn); row.appendChild(arcBtn); card.appendChild(row);
+    if (editingId === u.id) {
+      var fm = udeForm(u, "udeEdit_" + u.id + "_");
+      card.appendChild(fm.wrap);
+      var r2 = el("div", { className: "row" }), note = el("span");
+      var save = el("button", { type: "button", "data-act": "save" }, "Save changes");
+      save.addEventListener("click", function () {
+        var v = fm.read();
+        if (!v.problem) { note.textContent = "Type the problem first."; return; }
+        Object.assign(u, v); u.updatedAt = nowIso(); editingId = null; touch(); renderUdes();
+      });
+      r2.appendChild(save); r2.appendChild(note); card.appendChild(r2);
+    }
+    return card;
+  }
+  function renderPicker() {
+    var box = $("sfPicker");
+    if (!picker) { box.classList.add("hidden"); return; }
+    box.classList.remove("hidden");
+    $("sfPickerHint").textContent = picker.mode === "flip"
+      ? "Set the area order to rank by while sales first is off. The top area ranks first."
+      : "Change the area order. The top area ranks first.";
+    $("sfConfirmBtn").textContent = picker.mode === "flip" ? "Confirm and switch sales first off" : "Save the area order";
+    var ol = $("sfPickerList"); ol.textContent = "";
+    picker.order.forEach(function (a, i) {
+      var li = el("li", { "data-area": a }); li.appendChild(el("span", null, a));
+      [["Up", -1], ["Down", 1]].forEach(function (d) {
+        var b = el("button", { type: "button", className: "ghost", "aria-label": "Move " + a + " " + d[0].toLowerCase() }, d[0]);
+        var j = i + d[1];
+        if (j < 0 || j >= picker.order.length) b.disabled = true;
+        b.addEventListener("click", function () {
+          var o = picker.order, t = o[i]; o[i] = o[j]; o[j] = t; renderPicker();
+        });
+        li.appendChild(b);
+      });
+      ol.appendChild(li);
+    });
+  }
+  function recordFlip(action, reason, order) {
+    var at = nowIso();
+    state.salesFirstHistory.push({ id: newId("flip"), at: at, date: today(), action: action, reason: reason, areaOrder: order.slice() });
+    return at;
+  }
+  function renderUdes() {
+    var sf = state.salesFirst, sa = salesArea();
+    var banner = $("sfBanner");
+    banner.className = "banner" + (sf.on ? "" : " off");
+    banner.textContent = sf.on ? "Sales first is ON" : "Sales first is OFF since " + sf.offDate + ". Reason: " + sf.reason;
+    $("sfBtn").textContent = sf.on ? "Sales is not the constraint" : "Turn sales first back on";
+    $("sfEditOrderBtn").classList.toggle("hidden", sf.on);
+    $("sfReasonLabel").firstChild.nodeValue = sf.on
+      ? "One-line reason sales is not the constraint (required to switch)"
+      : "One-line note for turning sales first back on (optional)";
+    renderPicker();
+
+    var ranked = rankedUdes(), sh = udeShare(ranked);
+    var m = $("udeMeter"); m.textContent = "";
+    udeAreas().forEach(function (a) {
+      var v = sh.by[a] || 0, pct = sh.total > 0 ? Math.round(100 * v / sh.total) : 0;
+      var r = el("div", { className: "mrow" + (a === sa ? " sales" : "") });
+      r.appendChild(el("div", { className: "k" }, a));
+      var tr = el("div", { className: "mtrack" }), fl = el("div", { className: "mfill" }); fl.style.width = pct + "%";
+      tr.appendChild(fl); r.appendChild(tr);
+      r.appendChild(el("div", { className: "muted" }, sh.total > 0 ? pct + " percent, " + fmtMoney(v) : "no dollars yet"));
+      m.appendChild(r);
+    });
+    $("udeShare").textContent = sh.total > 0
+      ? sa + " is " + sh.salesPct + " percent of the " + fmtMoney(sh.total) + " a year on the ranked list."
+      : "No dollars are on the ranked list yet, so there is no share to read.";
+    var sug = $("udeSuggest"), showSug = sf.on && sh.underHalf;
+    sug.classList.toggle("hidden", !showSug);
+    sug.textContent = showSug ? sa + " problems are under half of the dollars on the list (" + sh.salesPct +
+      " percent). That is a reason to consider switching sales first off. The page will not flip it. Only you do." : "";
+
+    var hl = $("sfHistoryList"); hl.textContent = "";
+    state.salesFirstHistory.forEach(function (h) {
+      hl.appendChild(el("li", null, h.date + ": " + (h.action === "off" ? "switched sales first off" : "turned sales first back on") +
+        (h.reason ? ". Reason: " + h.reason : "") + (h.action === "off" && h.areaOrder ? ". Area order: " + h.areaOrder.join(", ") : "")));
+    });
+    $("sfHistorySummary").textContent = "Switch history (" + state.salesFirstHistory.length + ")";
+
+    var list = $("udeList"); list.textContent = "";
+    ranked.forEach(function (u, i) { list.appendChild(udeCard(u, i + 1)); });
+    var udas = state.udes.filter(function (u) { return !u.archived && isUda(u); });
+    udas.forEach(function (u) { list.appendChild(udeCard(u, 0)); });
+    var archived = state.udes.filter(function (u) { return u.archived; });
+    if (showArchived) archived.forEach(function (u) { list.appendChild(udeCard(u, 0)); });
+    $("udeTotals").textContent = ranked.length + " ranked, " + fmtMoney(sh.total) + " a year. " + udas.length +
+      " UDA" + (udas.length === 1 ? "" : "s") + " not counted. " + archived.length + " archived.";
+    $("udeArchivedBtn").textContent = showArchived ? "Hide archived" : "Show archived";
+    $("udeArchivedBtn").setAttribute("aria-pressed", String(showArchived));
+  }
+  function wireUdes() {
+    $("addArea").placeholder = udeAreas().join(", ") || "Area";
+    addForm = udeForm({}, "udeAdd_"); $("udeAddForm").appendChild(addForm.wrap);
+    $("udeAddBtn").addEventListener("click", function () {
+      var v = addForm.read();
+      if (!v.problem) { $("udeAddNote").textContent = "Type the problem first."; return; }
+      var at = nowIso();
+      state.udes.push(Object.assign({ id: newId("ude"), archived: false, archivedAt: "", createdAt: at, updatedAt: at }, v));
+      $("udeAddForm").textContent = ""; addForm = udeForm({ area: v.area }, "udeAdd_"); $("udeAddForm").appendChild(addForm.wrap);
+      $("udeAddNote").textContent = isUda(v) ? "Added as a UDA (no money path yet)." : "Added.";
+      touch(); renderUdes();
+    });
+    $("udeArchivedBtn").addEventListener("click", function () { showArchived = !showArchived; renderUdes(); });
+    $("sfBtn").addEventListener("click", function () {
+      var note = $("sfReason").value.trim(), sf = state.salesFirst;
+      if (sf.on) {
+        if (!note) { $("sfMsg").textContent = "Type the one-line reason first. The switch did not move."; picker = null; renderPicker(); return; }
+        $("sfMsg").textContent = "Set the area order, then confirm.";
+        picker = { mode: "flip", order: configOffOrder() }; renderPicker();
+      } else {
+        var at = recordFlip("on", note, sf.areaOrder);
+        state.salesFirst = { on: true, offDate: "", reason: "", areaOrder: sf.areaOrder.slice(), updatedAt: at };
+        picker = null; $("sfReason").value = ""; $("sfMsg").textContent = "Sales first is back on.";
+        touch(); renderUdes();
+      }
+    });
+    $("sfEditOrderBtn").addEventListener("click", function () {
+      picker = { mode: "edit", order: completeOrder(state.salesFirst.areaOrder) }; $("sfMsg").textContent = ""; renderPicker();
+    });
+    $("sfCancelBtn").addEventListener("click", function () { picker = null; $("sfMsg").textContent = "Nothing changed."; renderPicker(); });
+    $("sfConfirmBtn").addEventListener("click", function () {
+      if (!picker) return;
+      if (picker.mode === "flip") {
+        var reason = $("sfReason").value.trim();
+        if (!reason) { $("sfMsg").textContent = "Type the one-line reason first. The switch did not move."; return; }
+        var at = recordFlip("off", reason, picker.order);
+        state.salesFirst = { on: false, offDate: today(), reason: reason, areaOrder: picker.order.slice(), updatedAt: at };
+        $("sfReason").value = ""; $("sfMsg").textContent = "Recorded. Every UDE is re-ranked by the new area order.";
+      } else {
+        state.salesFirst.areaOrder = picker.order.slice(); state.salesFirst.updatedAt = nowIso();
+        $("sfMsg").textContent = "Area order saved. Every UDE is re-ranked.";
+      }
+      picker = null; touch(); renderUdes();
+    });
   }
 
   // ------------------------------------------------------------- Drive --
@@ -519,7 +843,7 @@ footer { color: var(--muted); font-size: .85rem; padding: 24px 0 40px; border-to
         $("walkIntro").textContent = walk.intro || "";
         $("projectLabel").value = safeGet(CFG.localStoragePrefix + ".lastProject") || "";
         state = loadLocal();
-        wire(); setStoreLine(); render(); setupGoogle();
+        wire(); wireUdes(); setStoreLine(); render(); setupGoogle();
       })
       .catch(function (e) {
         $("walkTitle").textContent = "";
