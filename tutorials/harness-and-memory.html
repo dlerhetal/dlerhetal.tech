@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Harness &amp; Memory &mdash; Claude Code Tutorial</title>
+<title>Harness &amp; Memory &mdash; lil'buddy Tutorial</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -267,14 +267,19 @@
     margin-top: 20px;
   }
   .reset-btn:hover { border-color: #e74c3c; color: #e74c3c; }
+  /* phone width: long code and wide tables stay inside the screen */
+  code { overflow-wrap: anywhere; }
+  label code { word-break: break-all; }
+  @media (max-width: 560px) { table { display: block; overflow-x: auto; max-width: 100%; } }
 </style>
 </head>
 <body>
 
 <nav class="tutorial-nav">
-  <div class="nav-title">Claude Code Tutorial Series</div>
+  <div class="nav-title">lil'buddy tutorials</div>
   <div class="nav-links">
-    <a href="index.html">Setup &amp; Foundation</a>
+    <a href="index.html">Hub</a>
+    <a href="setup.html">Setup &amp; Foundation</a>
     <a href="exercise-eisenhower.html">1. Eisenhower Matrix</a>
     <a href="exercise-homework.html">2. Email Form</a>
     <a href="exercise-middleware.html">3. Middleware (QuickBooks)</a>
@@ -288,7 +293,7 @@
 <a class="prev-link" href="exercise-middleware.html">&larr; Back to the QBO Middleware exercise</a>
 
 <h1>Harness &amp; Memory</h1>
-<p class="subtitle">You've built three things. You've also felt the friction &mdash; re-explaining context, full-window warnings, forgetting what worked last week. This page is the fix. You'll learn the layer around Claude (the harness) and the system that lets Claude remember you between sessions (auto-memory), plus the small set of habits that separate someone fighting the tool from someone cooperating with it.</p>
+<p class="subtitle">You've built three things. You've also felt the friction &mdash; re-explaining context, full-window warnings, forgetting what worked last week. This page is the fix. You'll learn the layer around lil'buddy (the harness) and the system that lets lil'buddy remember you between sessions (auto-memory), plus the small set of habits that separate someone fighting the tool from someone cooperating with it.</p>
 
 <div class="progress-bar-container">
   <div class="progress-bar-fill" id="progressFill"></div>
@@ -304,17 +309,17 @@
   <div class="step-body">
     <p>If you worked through the three exercises, you hit some version of these:</p>
     <ul>
-      <li>Claude asking permission for the same command every single time</li>
+      <li>lil'buddy asking permission for the same command every single time</li>
       <li>"Context window almost full" warning in the middle of a good session</li>
       <li>Re-explaining the project, the stack, or your preferences for the fourth time</li>
       <li>Scrolling up through old conversation to remember what approach you tried last Tuesday</li>
-      <li>Claude reading 30 files to answer one question, and now the conversation is sluggish</li>
+      <li>lil'buddy reading 30 files to answer one question, and now the conversation is sluggish</li>
     </ul>
 
-    <p>Page 1 taught you the foundation &mdash; a global CLAUDE.md for who you are, plus a project CLAUDE.md and a context/ folder (PROJECT.md, JOURNAL.md) in each project. Those are files you maintain by hand (with Claude's help). This page is the next level: a separate, harness-level memory system that Claude maintains for you, configuring the harness so it stops asking permission for safe things, and using subagents to keep your main conversation lean.</p>
+    <p>Page 1 taught you the foundation &mdash; a global CLAUDE.md for who you are, plus a project CLAUDE.md and a context/ folder (PROJECT.md, JOURNAL.md) in each project. Those are files you maintain by hand (with lil'buddy's help). This page is the next level: a separate, harness-level memory system that lil'buddy maintains for you, configuring the harness so it stops asking permission for safe things, and using subagents to keep your main conversation lean.</p>
 
     <div class="explain-box">
-      <strong>Model vs. harness.</strong> Claude is the model &mdash; the thing that generates text. The harness is everything around it: your terminal window, the permission system, the tools it can call, hooks that fire on events, settings files, memory. When people say "Claude won't do X," nine times out of ten they mean "my harness isn't set up to let Claude do X." Once you understand the difference, you stop fighting the model and start configuring the harness.
+      <strong>Model vs. harness.</strong> Claude is the model &mdash; the thing that generates text. The harness is everything around it: your terminal window, the permission system, the tools it can call, hooks that fire on events, settings files, memory. When people say "lil'buddy won't do X," nine times out of ten they mean "my harness isn't set up to let lil'buddy do X." Once you understand the difference, you stop fighting the model and start configuring the harness.
     </div>
 
     <div class="substep" data-step="1-1">
@@ -328,17 +333,17 @@
 <div class="section" id="section2">
   <div class="section-header">
     <div class="step-number">2</div>
-    <div class="section-title">Auto-Memory &mdash; Claude Remembers You</div>
+    <div class="section-title">Auto-Memory &mdash; lil'buddy Remembers You</div>
   </div>
   <div class="step-body">
-    <p>Claude Code has a built-in memory system that persists across every conversation in a project. It's separate from the context/JOURNAL.md you maintain by hand. You don't write it. You tell Claude things, and Claude writes them for you.</p>
+    <p>lil'buddy has a built-in memory system that persists across every conversation in a project. It's separate from the context/JOURNAL.md you maintain by hand. You don't write it. You tell lil'buddy things, and lil'buddy writes them for you.</p>
 
     <div class="explain-box">
       <strong>Where it lives:</strong> <code>C:\Users\[you]\.claude\projects\[encoded-project-path]\memory\</code><br><br>
-      Inside that folder is a <code>MEMORY.md</code> index and a bunch of individual <code>.md</code> files, one per memory. Claude reads the <code>MEMORY.md</code> index at the start of every conversation in that project, and opens individual memory files when they look relevant. You can open the files and edit them yourself &mdash; they're just text.
+      Inside that folder is a <code>MEMORY.md</code> index and a bunch of individual <code>.md</code> files, one per memory. lil'buddy reads the <code>MEMORY.md</code> index at the start of every conversation in that project, and opens individual memory files when they look relevant. You can open the files and edit them yourself &mdash; they're just text.
     </div>
 
-    <p><strong>Four types of memory</strong> (Claude decides which type based on what you're saving):</p>
+    <p><strong>Four types of memory</strong> (lil'buddy decides which type based on what you're saving):</p>
     <ul>
       <li><strong>user</strong> &mdash; who you are, your role, what you know, how you like to communicate</li>
       <li><strong>feedback</strong> &mdash; corrections and preferences ("don't do X," "keep doing Y")</li>
@@ -346,7 +351,7 @@
       <li><strong>reference</strong> &mdash; pointers to where things live ("the current price list is in the shared drive under Pricing/2026")</li>
     </ul>
 
-    <p><strong>How to save a memory:</strong> just tell Claude.</p>
+    <p><strong>How to save a memory:</strong> just tell lil'buddy.</p>
     <div class="cmd-block">
       <span class="cmd-text">Remember that I want short answers &mdash; bullet points, not paragraphs.</span>
       <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
@@ -363,7 +368,7 @@
       <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
     </div>
 
-    <p><strong>How to see what Claude remembers:</strong></p>
+    <p><strong>How to see what lil'buddy remembers:</strong></p>
     <div class="cmd-block">
       <span class="cmd-text">What do you remember about me and this project?</span>
       <button class="copy-btn" onclick="copyCmd(this)">Copy</button>
@@ -375,12 +380,12 @@
 
     <div class="substep" data-step="2-1">
       <input type="checkbox" id="s2-1">
-      <label for="s2-1">Told Claude to remember something about me. Confirmed with "what do you remember about me?"</label>
+      <label for="s2-1">Told lil'buddy to remember something about me. Confirmed with "what do you remember about me?"</label>
     </div>
 
     <div class="substep" data-step="2-2">
       <input type="checkbox" id="s2-2">
-      <label for="s2-2">Opened the memory folder in File Explorer and saw the files Claude wrote. They're just text.</label>
+      <label for="s2-2">Opened the memory folder in File Explorer and saw the files lil'buddy wrote. They're just text.</label>
     </div>
   </div>
 </div>
@@ -389,29 +394,29 @@
 <div class="section" id="section2b">
   <div class="section-header">
     <div class="step-number">2b</div>
-    <div class="section-title">What Claude Can See, and From Where</div>
+    <div class="section-title">What lil'buddy Can See, and From Where</div>
   </div>
   <div class="step-body">
-    <p>Every piece of memory belongs to a place. What Claude knows depends on which folder you opened it in.</p>
+    <p>Every piece of memory belongs to a place. What lil'buddy knows depends on which folder you opened it in.</p>
     <table style="border-collapse:collapse;width:100%;margin:10px 0">
       <tr><th style="border:1px solid #ccc;padding:6px 8px;text-align:left">What</th><th style="border:1px solid #ccc;padding:6px 8px;text-align:left">Where it lives</th><th style="border:1px solid #ccc;padding:6px 8px;text-align:left">Who sees it</th></tr>
       <tr><td style="border:1px solid #ccc;padding:6px 8px">Global CLAUDE.md</td><td style="border:1px solid #ccc;padding:6px 8px">Your user profile</td><td style="border:1px solid #ccc;padding:6px 8px">Every session, every project</td></tr>
       <tr><td style="border:1px solid #ccc;padding:6px 8px">Project CLAUDE.md</td><td style="border:1px solid #ccc;padding:6px 8px">The project folder</td><td style="border:1px solid #ccc;padding:6px 8px">Sessions opened in that folder</td></tr>
       <tr><td style="border:1px solid #ccc;padding:6px 8px">Auto-memory</td><td style="border:1px solid #ccc;padding:6px 8px">Your profile, filed under the project's folder</td><td style="border:1px solid #ccc;padding:6px 8px">Sessions opened in that folder</td></tr>
-      <tr><td style="border:1px solid #ccc;padding:6px 8px">context/JOURNAL.md</td><td style="border:1px solid #ccc;padding:6px 8px">The project folder</td><td style="border:1px solid #ccc;padding:6px 8px">Only when Claude reads it (ask it to)</td></tr>
+      <tr><td style="border:1px solid #ccc;padding:6px 8px">context/JOURNAL.md</td><td style="border:1px solid #ccc;padding:6px 8px">The project folder</td><td style="border:1px solid #ccc;padding:6px 8px">Only when lil'buddy reads it (ask it to)</td></tr>
     </table>
     <div class="explain-box">
       <strong>Why it's built this way.</strong> Your bookkeeping project shouldn't know what's in your website project, and the reverse is true too. The walls keep things separate.
     </div>
     <p><strong>What it means for you:</strong></p>
     <ul>
-      <li>Open Claude in the folder of the project you're working on.</li>
-      <li>If Claude seems to have forgotten something, ask: "Did you read the journal?" The answer is often no.</li>
-      <li>If Claude states a fact about your week or your project, ask where it got it. "Your journal says so" is a source. "It's Thursday, so..." is a guess.</li>
+      <li>Open lil'buddy in the folder of the project you're working on.</li>
+      <li>If lil'buddy seems to have forgotten something, ask: "Did you read the journal?" The answer is often no.</li>
+      <li>If lil'buddy states a fact about your week or your project, ask where it got it. "Your journal says so" is a source. "It's Thursday, so..." is a guess.</li>
     </ul>
     <div class="substep" data-step="2b-1">
       <input type="checkbox" id="s2b-1">
-      <label for="s2b-1">I opened Claude in my project folder and asked "what do you know about this project, and where did each piece come from?"</label>
+      <label for="s2b-1">I opened lil'buddy in my project folder and asked "what do you know about this project, and where did each piece come from?"</label>
     </div>
   </div>
 </div>
@@ -423,7 +428,7 @@
     <div class="section-title">The Harness &mdash; settings.json, Permissions, Hooks</div>
   </div>
   <div class="step-body">
-    <p>Claude Code reads a settings file on startup. Two locations:</p>
+    <p>lil'buddy reads a settings file on startup. Two locations:</p>
     <ul>
       <li><strong>Global</strong> (applies everywhere): <code>C:\Users\[you]\.claude\settings.json</code></li>
       <li><strong>Project</strong> (just this folder): <code>[project]\.claude\settings.json</code></li>
@@ -435,17 +440,17 @@
 
     <p><strong>Permissions &mdash; stop getting asked the same question every time.</strong></p>
 
-    <p>By default, Claude asks before running most shell commands. That's good. But after the tenth "yes, run <code>npm install</code>" question, you want it to stop asking about the safe ones. You never need to open a settings file to do that. Two ways, easiest first:</p>
+    <p>By default, lil'buddy asks before running most shell commands. That's good. But after the tenth "yes, run <code>npm install</code>" question, you want it to stop asking about the safe ones. You never need to open a settings file to do that. Two ways, easiest first:</p>
     <ol>
-      <li><strong>At the question itself.</strong> When Claude asks permission, pick <strong>Yes, and don't ask again</strong>. Done, for good.</li>
-      <li><strong>Just tell Claude.</strong> Say it in plain words:</li>
+      <li><strong>At the question itself.</strong> When lil'buddy asks permission, pick <strong>Yes, and don't ask again</strong>. Done, for good.</li>
+      <li><strong>Just tell lil'buddy.</strong> Say it in plain words:</li>
     </ol>
     <div class="code-block">
       <button class="copy-btn" onclick="copyCode(this)">Copy</button>
 Stop asking me before you run npm install. Add it to my allowlist.</div>
-    <p>To see what's on the list, type <code>/permissions</code>, or ask Claude: "What's on my allowlist?"</p>
+    <p>To see what's on the list, type <code>/permissions</code>, or ask lil'buddy: "What's on my allowlist?"</p>
     <details>
-      <summary>What Claude writes for you (you don't need to touch this)</summary>
+      <summary>What lil'buddy writes for you (you don't need to touch this)</summary>
     <div class="code-block">
       <span class="code-label">~/.claude/settings.json</span>
       <button class="copy-btn" onclick="copyCode(this)">Copy</button>
@@ -463,27 +468,27 @@ Stop asking me before you run npm install. Add it to my allowlist.</div>
 }</div>
     </details>
 
-    <p>Now Claude runs those without asking. Still asks for anything destructive &mdash; <code>rm</code>, <code>git push</code>, <code>git reset --hard</code>, editing files outside your project. That's the point.</p>
+    <p>Now lil'buddy runs those without asking. Still asks for anything destructive &mdash; <code>rm</code>, <code>git push</code>, <code>git reset --hard</code>, editing files outside your project. That's the point.</p>
 
     <div class="warning-note">
-      <strong>Don't allowlist things that can't be undone.</strong> Never add <code>rm</code>, <code>git push --force</code>, <code>git reset --hard</code>, database drops, or anything that writes outside your project directory. Those prompts exist for a reason. The two seconds you save aren't worth the bad Tuesday when Claude misreads a file and nukes something you needed.
+      <strong>Don't allowlist things that can't be undone.</strong> Never add <code>rm</code>, <code>git push --force</code>, <code>git reset --hard</code>, database drops, or anything that writes outside your project directory. Those prompts exist for a reason. The two seconds you save aren't worth the bad Tuesday when lil'buddy misreads a file and nukes something you needed.
     </div>
 
     <p><strong>Hooks &mdash; run scripts on events.</strong></p>
 
-    <p>Hooks are shell commands the harness runs when certain things happen: before a tool call, after Claude stops, when you submit a prompt. Common uses:</p>
+    <p>Hooks are shell commands the harness runs when certain things happen: before a tool call, after lil'buddy stops, when you submit a prompt. Common uses:</p>
     <ul>
-      <li>Play a sound when Claude finishes a long task (so you can tab away)</li>
+      <li>Play a sound when lil'buddy finishes a long task (so you can tab away)</li>
       <li>Run your linter after every file edit &mdash; a linter is a program that reads code and critiques it, flagging typos and sloppy spots without running it</li>
       <li>Log every bash command to a file for audit</li>
       <li>Block edits to files you've marked as protected</li>
     </ul>
 
-    <p>Hooks are a rabbit hole. You don't need them on day one. File the concept away and come back when you notice yourself repeating the same post-Claude action manually every session &mdash; that's when a hook pays for itself.</p>
+    <p>Hooks are a rabbit hole. You don't need them on day one. File the concept away and come back when you notice yourself repeating the same post-lil'buddy action manually every session &mdash; that's when a hook pays for itself.</p>
 
     <div class="substep" data-step="3-1">
       <input type="checkbox" id="s3-1">
-      <label for="s3-1">I picked "don't ask again" on a safe command, or told Claude to add one to my allowlist.</label>
+      <label for="s3-1">I picked "don't ask again" on a safe command, or told lil'buddy to add one to my allowlist.</label>
     </div>
   </div>
 </div>
@@ -495,23 +500,23 @@ Stop asking me before you run npm install. Add it to my allowlist.</div>
     <div class="section-title">Slash Commands &amp; Skills</div>
   </div>
   <div class="step-body">
-    <p>Slash commands are shortcuts you type inside a Claude conversation. They start with <code>/</code>. The essential ones:</p>
+    <p>Slash commands are shortcuts you type inside a lil'buddy conversation. They start with <code>/</code>. The essential ones:</p>
 
     <ul>
       <li><code>/clear</code> &mdash; restart the conversation, drop all context. Use this OFTEN.</li>
       <li><code>/compact</code> &mdash; summarize the conversation so far and drop the raw history. Useful when you want to keep going but the window is tight.</li>
       <li><code>/init</code> &mdash; scaffold a <code>CLAUDE.md</code> for a project that doesn't have one yet.</li>
-      <li><code>/review</code> &mdash; have Claude review the pending changes on your current branch.</li>
+      <li><code>/review</code> &mdash; have lil'buddy review the pending changes on your current branch.</li>
       <li><code>/help</code> &mdash; list everything available.</li>
     </ul>
 
-    <p><strong>Skills</strong> are slash commands that come with their own instructions. They're like little pre-built recipes. <code>/review</code> is a skill. <code>/init</code> is a skill. You can install more, and you can write your own. The full list of built-in slash commands is at <a href="https://docs.claude.com/en/docs/claude-code/slash-commands" target="_blank" rel="noopener">docs.claude.com &rarr; slash commands</a> (opens in a new tab), and you can always type <code>/help</code> inside Claude Code to see what's available right now.</p>
+    <p><strong>Skills</strong> are slash commands that come with their own instructions. They're like little pre-built recipes. <code>/review</code> is a skill. <code>/init</code> is a skill. You can install more, and you can write your own. The full list of built-in slash commands is at <a href="https://docs.claude.com/en/docs/claude-code/slash-commands" target="_blank" rel="noopener">docs.claude.com &rarr; slash commands</a> (opens in a new tab), and you can always type <code>/help</code> inside lil'buddy to see what's available right now.</p>
 
     <div class="explain-box">
-      <strong>When to write a custom skill.</strong> If you find yourself giving Claude the same multi-paragraph instructions at the start of every session ("review this code for X, Y, Z using these conventions"), turn it into a skill. Next time, you just type <code>/my-review</code> and Claude already knows what to do. Custom skills are folders of instructions under <code>~/.claude/skills/</code> &mdash; ask Claude to build one for you when you need it.
+      <strong>When to write a custom skill.</strong> If you find yourself giving lil'buddy the same multi-paragraph instructions at the start of every session ("review this code for X, Y, Z using these conventions"), turn it into a skill. Next time, you just type <code>/my-review</code> and lil'buddy already knows what to do. Custom skills are folders of instructions under <code>~/.claude/skills/</code> &mdash; ask lil'buddy to build one for you when you need it.
     </div>
 
-    <p><strong>Build your first one right now.</strong> You already have a habit that's begging to become a skill: the end-of-session journal update from the exercises. Instead of typing that full prompt every time, make it a one-word command. Say this to Claude:</p>
+    <p><strong>Build your first one right now.</strong> You already have a habit that's begging to become a skill: the end-of-session journal update from the exercises. Instead of typing that full prompt every time, make it a one-word command. Say this to lil'buddy:</p>
 
     <div class="cmd-block">
       <span class="cmd-text">Create a personal skill called "journal" so that /journal works in any project. When I run it, add a dated entry to context/JOURNAL.md covering this session: what we built, decisions made, what works, what doesn't, and what's next. If the project has no context/ folder, ask me before creating one.</span>
@@ -520,19 +525,19 @@ Stop asking me before you run npm install. Add it to my allowlist.</div>
 
     <div class="substep" data-step="4-1">
       <input type="checkbox" id="s4-1">
-      <label for="s4-1">Asked Claude to create my <code>/journal</code> skill</label>
+      <label for="s4-1">Asked lil'buddy to create my <code>/journal</code> skill</label>
     </div>
 
-    <p><strong>One catch before you test it: a new skill doesn't work in the session where it was built.</strong> A session takes stock of your skills when it starts, and <code>/journal</code> didn't exist when this one launched &mdash; type it now and Claude Code will draw a blank. Type <code>exit</code>, then start Claude again. From the next session on, the skill is just there, in this project and every other one.</p>
+    <p><strong>One catch before you test it: a new skill doesn't work in the session where it was built.</strong> A session takes stock of your skills when it starts, and <code>/journal</code> didn't exist when this one launched &mdash; type it now and lil'buddy will draw a blank. Type <code>exit</code>, then start lil'buddy again. From the next session on, the skill is just there, in this project and every other one.</p>
 
-    <p>Now, in the fresh session, test it: type <code>/journal</code>. Claude reads the skill's instructions and updates the journal &mdash; same result as the long prompt, one word instead of forty. And notice the pattern: the <em>skill</em> is personal, living in your user profile and available in every project, while the <em>journal it writes</em> belongs to whichever project you're standing in. Global habit, project record &mdash; the same split as your CLAUDE.md.</p>
+    <p>Now, in the fresh session, test it: type <code>/journal</code>. lil'buddy reads the skill's instructions and updates the journal &mdash; same result as the long prompt, one word instead of forty. And notice the pattern: the <em>skill</em> is personal, living in your user profile and available in every project, while the <em>journal it writes</em> belongs to whichever project you're standing in. Global habit, project record &mdash; the same split as your CLAUDE.md.</p>
 
     <div class="substep" data-step="4-2">
       <input type="checkbox" id="s4-2">
       <label for="s4-2">Ran <code>/journal</code> and watched it update <code>context/JOURNAL.md</code></label>
     </div>
 
-    <p><strong>The /clear habit.</strong> This is the single most important habit in this tutorial. Claude's context window is finite. Every file read, every tool call, every long response eats space. When the window fills, things slow down and eventually crash. <code>/clear</code> resets it in one second.</p>
+    <p><strong>The /clear habit.</strong> This is the single most important habit in this tutorial. lil'buddy's context window is finite. Every file read, every tool call, every long response eats space. When the window fills, things slow down and eventually crash. <code>/clear</code> resets it in one second.</p>
 
     <p>Use it:</p>
     <ul>
@@ -558,12 +563,12 @@ Stop asking me before you run npm install. Add it to my allowlist.</div>
     <div class="section-title">Subagents &mdash; Delegate the Heavy Reading</div>
   </div>
   <div class="step-body">
-    <p>Sometimes the right next step is "read 30 files and tell me where we call the QBO API." If Claude does that in your main conversation, those 30 file contents are now in your context window. Two more tasks like that and you're full.</p>
+    <p>Sometimes the right next step is "read 30 files and tell me where we call the QBO API." If lil'buddy does that in your main conversation, those 30 file contents are now in your context window. Two more tasks like that and you're full.</p>
 
-    <p>A <strong>subagent</strong> is a fresh, separate Claude instance with its own context. Your main Claude delegates the task, the subagent does the heavy reading, and comes back with a short summary. The raw file contents never touch your main conversation.</p>
+    <p>A <strong>subagent</strong> is a fresh, separate lil'buddy instance with its own context. Your main lil'buddy delegates the task, the subagent does the heavy reading, and comes back with a short summary. The raw file contents never touch your main conversation.</p>
 
     <div class="explain-box">
-      <strong>Analogy:</strong> Your main Claude is the project manager. Subagents are interns you send to the library. They come back with one-paragraph answers, not stacks of photocopies.
+      <strong>Analogy:</strong> Your main lil'buddy is the project manager. Subagents are interns you send to the library. They come back with one-paragraph answers, not stacks of photocopies.
     </div>
 
     <p><strong>How to trigger one:</strong> just ask.</p>
@@ -607,10 +612,10 @@ Stop asking me before you run npm install. Add it to my allowlist.</div>
     <div class="section-title">MCP Servers &mdash; One Paragraph</div>
   </div>
   <div class="step-body">
-    <p>MCP stands for Model Context Protocol. It's how Claude Code talks to outside services &mdash; Gmail, Google Calendar, Drive, Slack, databases, custom APIs. You add an MCP server to your settings, authorize it once, and now Claude can "read my inbox" or "create a calendar event" directly.</p>
+    <p>MCP stands for Model Context Protocol. It's how lil'buddy talks to outside services &mdash; Gmail, Google Calendar, Drive, Slack, databases, custom APIs. You add an MCP server to your settings, authorize it once, and now lil'buddy can "read my inbox" or "create a calendar event" directly.</p>
 
     <div class="explain-box">
-      <strong>Why you care:</strong> every time you've copy-pasted something from Claude into Gmail, or asked Claude to draft an email you then sent manually, an MCP server would have done it for you. Same for pulling client data out of a Google Sheet, scheduling a meeting, or dropping a file into shared Drive.
+      <strong>Why you care:</strong> every time you've copy-pasted something from lil'buddy into Gmail, or asked lil'buddy to draft an email you then sent manually, an MCP server would have done it for you. Same for pulling client data out of a Google Sheet, scheduling a meeting, or dropping a file into shared Drive.
     </div>
 
     <p>This is a full tutorial on its own. For now, just know:</p>
@@ -618,10 +623,10 @@ Stop asking me before you run npm install. Add it to my allowlist.</div>
       <li>MCP servers live in <code>settings.json</code> under an <code>mcpServers</code> block &mdash; the setup steps are at <a href="https://docs.claude.com/en/docs/claude-code/mcp" target="_blank" rel="noopener">docs.claude.com &rarr; Claude Code MCP</a></li>
       <li>Anthropic publishes servers for Gmail, Calendar, and Drive</li>
       <li>Third parties publish servers for Slack, Notion, Linear, Postgres, and more</li>
-      <li>You can write your own &mdash; that's how custom middleware tools get hooked into Claude</li>
+      <li>You can write your own &mdash; that's how custom middleware tools get hooked into lil'buddy</li>
     </ul>
 
-    <p>When you're ready, ask Claude to walk you through adding one. The Gmail server is a good first one &mdash; immediate payoff, low risk.</p>
+    <p>When you're ready, ask lil'buddy to walk you through adding one. The Gmail server is a good first one &mdash; immediate payoff, low risk.</p>
 
     <div class="substep" data-step="6-1">
       <input type="checkbox" id="s6-1">
@@ -637,14 +642,14 @@ Stop asking me before you run npm install. Add it to my allowlist.</div>
     <div class="section-title">A Working Rhythm</div>
   </div>
   <div class="step-body">
-    <p>The habits that separate a smooth Claude Code session from a frustrating one. None of these are complicated. They're just the things you forget until they bite you.</p>
+    <p>The habits that separate a smooth lil'buddy session from a frustrating one. None of these are complicated. They're just the things you forget until they bite you.</p>
 
     <div class="explain-box">
       <strong>The rhythm:</strong>
       <ol style="margin-top: 10px;">
-        <li>Start in the right folder. <code>cd</code> into your project, then <code>claude</code>. Claude reads the right CLAUDE.md and the right auto-memory.</li>
+        <li>Start in the right folder. <code>cd</code> into your project, then <code>claude</code>. lil'buddy reads the right CLAUDE.md and the right auto-memory.</li>
         <li>If this is a new project, <code>/init</code>.</li>
-        <li>Say what you're doing in one sentence. Claude plans, you approve.</li>
+        <li>Say what you're doing in one sentence. lil'buddy plans, you approve.</li>
         <li>Delegate reads of more than a few files to a subagent.</li>
         <li><code>/clear</code> between tasks. Not between messages &mdash; between tasks.</li>
         <li>When you catch yourself repeating a preference, say "remember that..." and move on.</li>
@@ -655,10 +660,10 @@ Stop asking me before you run npm install. Add it to my allowlist.</div>
     <p><strong>Signs you're losing the plot:</strong></p>
     <ul>
       <li>Responses are getting slow &mdash; <code>/clear</code></li>
-      <li>Claude keeps forgetting something you told it this session &mdash; say "remember that" to save it to auto-memory</li>
+      <li>lil'buddy keeps forgetting something you told it this session &mdash; say "remember that" to save it to auto-memory</li>
       <li>You're scrolling up through old conversation to find what you did last time &mdash; next time, type <code>/journal</code> before you leave, and start the next session with "read the journal and tell me where we left off"</li>
-      <li>Same permission question for the fifth time &mdash; pick <strong>Yes, and don't ask again</strong>, or tell Claude "stop asking before you run [the command]; add it to my allowlist"</li>
-      <li>You gave a five-paragraph instruction and Claude only followed the last paragraph &mdash; break it into smaller steps</li>
+      <li>Same permission question for the fifth time &mdash; pick <strong>Yes, and don't ask again</strong>, or tell lil'buddy "stop asking before you run [the command]; add it to my allowlist"</li>
+      <li>You gave a five-paragraph instruction and lil'buddy only followed the last paragraph &mdash; break it into smaller steps</li>
     </ul>
 
     <p><strong>Pruning.</strong> Memory gets stale. Every month or two, skim your auto-memory folder and delete anything that's no longer true. Same for JOURNAL.md in your projects &mdash; if an entry from four months ago isn't serving you, move it to <code>context/archive/</code> (or delete it). Memory is supposed to reduce load, not become its own maintenance burden.</p>
@@ -685,7 +690,7 @@ Stop asking me before you run npm install. Add it to my allowlist.</div>
 <div style="text-align:center;">
   <button class="reset-btn" onclick="resetAll()">Reset all checkboxes</button>
   <br><br>
-  <a href="index.html" style="color: #4472C4; font-size: 13px;">Back to the beginning</a>
+  <a href="index.html" style="color: #4472C4; font-size: 13px;">Back to the lil'buddy hub</a>
 </div>
 
 </div><!-- end .content -->

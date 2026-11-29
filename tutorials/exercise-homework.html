@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Claude Code Tutorial — Exercise 2 of 3: Client Homework Form</title>
+<title>lil'buddy Tutorial — Exercise 2 of 3: Client Homework Form</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -193,14 +193,19 @@
     color: #a6adc8;
   }
   .code-block .copy-btn.ghost:hover { border-color: #cdd6f4; color: #fff; background: transparent; }
+  /* phone width: long code and wide tables stay inside the screen */
+  code { overflow-wrap: anywhere; }
+  label code { word-break: break-all; }
+  @media (max-width: 560px) { table { display: block; overflow-x: auto; max-width: 100%; } }
 </style>
 </head>
 <body>
 
 <nav class="tutorial-nav">
-  <div class="nav-title">Claude Code Tutorial Series</div>
+  <div class="nav-title">lil'buddy tutorials</div>
   <div class="nav-links">
-    <a href="index.html">Setup &amp; Foundation</a>
+    <a href="index.html">Hub</a>
+    <a href="setup.html">Setup &amp; Foundation</a>
     <a href="exercise-eisenhower.html">1. Eisenhower Matrix</a>
     <a href="exercise-homework.html" class="active">2. Email Form</a>
     <a href="exercise-middleware.html">3. Middleware (QuickBooks)</a>
@@ -219,7 +224,7 @@
 <div class="note">
   <strong>Before you start &mdash; what this exercise assumes:</strong>
   <ul style="margin: 8px 0 0 18px; padding: 0;">
-    <li>Claude Code installed and working from <a href="index.html">Page 1: Setup &amp; Foundation</a> &mdash; <code>claude --version</code> prints a version number</li>
+    <li>Claude Code installed and working from <a href="setup.html">Page 1: Setup &amp; Foundation</a> &mdash; <code>claude --version</code> prints a version number</li>
     <li>A Google account, since the email backend runs on Google's servers. Free, and you may already have one: <a href="https://accounts.google.com/signup" target="_blank" rel="noopener">accounts.google.com/signup</a></li>
     <li><a href="exercise-eisenhower.html">Exercise 1</a> finished &mdash; not strictly required, but the workflow here builds on it</li>
   </ul>
@@ -467,7 +472,7 @@ function doGet(e) {
     <div class="section-title">Set Up the Project &amp; Build the Form</div>
   </div>
   <div class="step-body">
-    <p>Now you'll use Claude Code to build the front end &mdash; the HTML form your clients will see and fill out.</p>
+    <p>Now you'll use lil'buddy to build the front end &mdash; the HTML form your clients will see and fill out.</p>
 
     <p>Each exercise is its own project, so it gets its own folder and its own launcher.</p>
     <p><strong>Make the folder.</strong> Open Command Prompt (Start menu &rarr; type <strong>cmd</strong> &rarr; press Enter), paste this line, and press Enter. That's all Command Prompt is for here; you can close it afterward.</p>
@@ -481,7 +486,7 @@ function doGet(e) {
       <label for="s4-1">Made the project folder <code>C:\dev\HomeworkForm</code></label>
     </div>
 
-    <p><strong>Give this project its own launcher.</strong> Same recipe as the <code>Launch Claude.bat</code> you made on Page 1 (<a href="index.html#launcher">full how-to, plus the Mac version</a>). Open Notepad, copy these three lines in, then choose <strong>File</strong> &rarr; <strong>Save As</strong>, set <strong>Save as type</strong> to <strong>All files (*.*)</strong>, and save it as <code>C:\dev\Launch HomeworkForm.bat</code>.</p>
+    <p><strong>Give this project its own launcher.</strong> Same recipe as the <code>Launch lilbuddy.bat</code> you made on Page 1 (<a href="setup.html#launcher">full how-to, plus the Mac version</a>). Open Notepad, copy these three lines in, then choose <strong>File</strong> &rarr; <strong>Save As</strong>, set <strong>Save as type</strong> to <strong>All files (*.*)</strong>, and save it as <code>C:\dev\Launch HomeworkForm.bat</code>.</p>
     <div class="code-block"><span class="code-label">Launch HomeworkForm.bat &mdash; editable</span><button class="copy-btn" onclick="copyEdit(this)">Copy</button><button class="copy-btn ghost" onclick="resetEdit(this)">Reset</button><textarea class="code-edit" spellcheck="false" rows="3">@echo off
 cd /d "C:\dev\HomeworkForm"
 claude</textarea></div>
@@ -492,14 +497,14 @@ claude</textarea></div>
       <label for="s4-2">Saved <code>Launch HomeworkForm.bat</code> in <code>C:\dev</code></label>
     </div>
 
-    <p><strong>Start Claude.</strong> Double-click <code>Launch HomeworkForm.bat</code>. Claude opens, already standing in your project folder. Any time you come back to this exercise, double-click it again.</p>
+    <p><strong>Start lil'buddy.</strong> Double-click <code>Launch HomeworkForm.bat</code>. lil'buddy opens, already standing in your project folder. Any time you come back to this exercise, double-click it again.</p>
 
     <div class="substep" data-step="4-3">
       <input type="checkbox" id="s4-3">
-      <label for="s4-3">Double-clicked the launcher and Claude is running in the project folder</label>
+      <label for="s4-3">Double-clicked the launcher and lil'buddy is running in the project folder</label>
     </div>
 
-    <p>Now give Claude the big prompt. The Web app URL you pasted in Section 2 is already in it &mdash; there's nothing to hand-edit in the black box. (If the prompt still shows a placeholder, scroll up to Section 2 and paste the URL into the box there.)</p>
+    <p>Now give lil'buddy the big prompt. The Web app URL you pasted in Section 2 is already in it &mdash; there's nothing to hand-edit in the black box. (If the prompt still shows a placeholder, scroll up to Section 2 and paste the URL into the box there.)</p>
 
     <div class="code-block">
       <span class="code-label">Prompt: Build the homework form</span>
@@ -510,7 +515,7 @@ context/ folder containing PROJECT.md and JOURNAL.md.
 Then build me a client homework form.
 
 PROJECT CONTEXT:
-I'm a consultant who works with small businesses. I send
+I work with small businesses. I send
 this form to clients before our first meeting so I
 understand their business.
 
@@ -564,7 +569,7 @@ sending it to a real client.</div>
       <strong>The #1 reason the email never arrives:</strong> if the form sends a
       <code>Content-Type: application/json</code> header, the browser fires a CORS
       preflight that Google Apps Script can't answer &mdash; and the submit fails with
-      no visible error. The prompt above tells Claude to avoid this by posting a
+      no visible error. The prompt above tells lil'buddy to avoid this by posting a
       plain-text body. If your first test email doesn't show up, this is the first
       thing to check.
     </div>
@@ -576,17 +581,17 @@ sending it to a real client.</div>
 
     <div class="substep" data-step="4-5">
       <input type="checkbox" id="s4-5">
-      <label for="s4-5">Gave Claude the prompt</label>
+      <label for="s4-5">Gave lil'buddy the prompt</label>
     </div>
 
     <div class="substep" data-step="4-6">
       <input type="checkbox" id="s4-6">
-      <label for="s4-6">Reviewed Claude's plan and approved it</label>
+      <label for="s4-6">Reviewed lil'buddy's plan and approved it</label>
     </div>
 
     <div class="substep" data-step="4-7">
       <input type="checkbox" id="s4-7">
-      <label for="s4-7">Claude built the homework.html file</label>
+      <label for="s4-7">lil'buddy built the homework.html file</label>
     </div>
   </div>
 </div>
@@ -602,7 +607,7 @@ sending it to a real client.</div>
 
     <div class="substep" data-step="5-1">
       <input type="checkbox" id="s5-1">
-      <label for="s5-1">Asked Claude to open <code>homework.html</code> &mdash; the form appeared in my browser</label>
+      <label for="s5-1">Asked lil'buddy to open <code>homework.html</code> &mdash; the form appeared in my browser</label>
     </div>
 
     <div class="substep" data-step="5-2">
@@ -645,7 +650,7 @@ sending it to a real client.</div>
 
     <div class="substep" data-step="5-8">
       <input type="checkbox" id="s5-8">
-      <label for="s5-8">Close the browser tab, then ask Claude to open <code>homework.html</code> again &mdash; your answers are still there</label>
+      <label for="s5-8">Close the browser tab, then ask lil'buddy to open <code>homework.html</code> again &mdash; your answers are still there</label>
     </div>
 
     <div class="success-note">
@@ -661,7 +666,7 @@ sending it to a real client.</div>
     <div class="section-title">Make It Yours</div>
   </div>
   <div class="step-body">
-    <p>The questions above are generic. Customize them for YOUR practice. Go back to Claude Code and try:</p>
+    <p>The questions above are generic. Customize them for YOUR practice. Go back to lil'buddy and try:</p>
 
     <div class="code-block">
       <span class="code-label">Example customization prompts</span>
@@ -681,7 +686,7 @@ the success message with my name."</div>
 
     <div class="substep" data-step="6-1">
       <input type="checkbox" id="s6-1">
-      <label for="s6-1">Asked Claude for at least one customization to make the form mine</label>
+      <label for="s6-1">Asked lil'buddy for at least one customization to make the form mine</label>
     </div>
 
     <div class="substep" data-step="6-2">
@@ -859,7 +864,7 @@ the success message with my name."</div>
     key: 'tutorial_homework_weburl',
     placeholder: 'PASTE_YOUR_WEB_APP_URL_HERE',
     valid: /^https:\/\/script\.google\.com\/macros\/s\/[^\/\s]+\/exec$/,
-    empty: 'Until you paste it here, the prompt below still says PASTE_YOUR_WEB_APP_URL_HERE — and Claude has no idea where to send the answers.',
+    empty: 'Until you paste it here, the prompt below still says PASTE_YOUR_WEB_APP_URL_HERE — and lil\'buddy has no idea where to send the answers.',
     ok: 'Looks right, and it is now in the prompt below. Hit Copy and the URL goes with it.',
     bad: 'That does not look like a Web app URL — it should start with https://script.google.com/macros/s/ and end in /exec. It is in the prompt below either way, so fix it here if you pasted the wrong thing.'
   });

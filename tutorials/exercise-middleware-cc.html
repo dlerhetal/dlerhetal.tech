@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Claude Code Tutorial &mdash; Exercise 3 of 3 (The Big One): Contractors Cloud Job Log Middleware</title>
+<title>lil'buddy Tutorial &mdash; Exercise 3 of 3 (The Big One): Contractors Cloud Job Log Middleware</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -167,14 +167,19 @@
     color: #a6adc8;
   }
   .code-block .copy-btn.ghost:hover { border-color: #cdd6f4; color: #fff; background: transparent; }
+  /* phone width: long code and wide tables stay inside the screen */
+  code { overflow-wrap: anywhere; }
+  label code { word-break: break-all; }
+  @media (max-width: 560px) { table { display: block; overflow-x: auto; max-width: 100%; } }
 </style>
 </head>
 <body>
 
 <nav class="tutorial-nav">
-  <div class="nav-title">Claude Code Tutorial Series</div>
+  <div class="nav-title">lil'buddy tutorials</div>
   <div class="nav-links">
-    <a href="index.html">Setup &amp; Foundation</a>
+    <a href="index.html">Hub</a>
+    <a href="setup.html">Setup &amp; Foundation</a>
     <a href="exercise-eisenhower.html">1. Eisenhower Matrix</a>
     <a href="exercise-homework.html">2. Email Form</a>
     <a href="exercise-middleware.html">3. Middleware (QuickBooks)</a>
@@ -193,7 +198,7 @@
 <div class="note">
   <strong>Before you start &mdash; what this exercise assumes:</strong>
   <ul style="margin: 8px 0 0 18px; padding: 0;">
-    <li>Claude Code installed and working from <a href="index.html">Page 1: Setup &amp; Foundation</a> &mdash; <code>claude --version</code> prints a version number</li>
+    <li>Claude Code installed and working from <a href="setup.html">Page 1: Setup &amp; Foundation</a> &mdash; <code>claude --version</code> prints a version number</li>
     <li><a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener">Python 3.11 or newer</a> &mdash; free, and Section 2 below walks you through installing it</li>
     <li>A Contractors Cloud login with permission to create an API access token &mdash; Section 3 below walks you through getting one, including what to ask for if you can't see the screen</li>
   </ul>
@@ -264,7 +269,7 @@
     <div class="note">That button opens the Windows downloads page at <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener">python.org</a> in a new tab. Python is free. Take the latest stable release's <strong>Windows installer (64-bit)</strong>.</div>
 
     <div class="warning-note">
-      <strong>Note:</strong> Some installers offer an <strong>"Add python.exe to PATH"</strong> checkbox, but it moves around between versions and is easy to miss. Don't hunt for it &mdash; Claude will handle it in the next step.
+      <strong>Note:</strong> Some installers offer an <strong>"Add python.exe to PATH"</strong> checkbox, but it moves around between versions and is easy to miss. Don't hunt for it &mdash; lil'buddy will handle it in the next step.
     </div>
 
     <div class="substep" data-step="2-2">
@@ -276,7 +281,7 @@
 
     <div class="substep" data-step="2-3">
       <input type="checkbox" id="s2-3">
-      <label for="s2-3">Told Claude: <strong>"Add python to my PATH"</strong></label>
+      <label for="s2-3">Told lil'buddy: <strong>"Add python to my PATH"</strong></label>
     </div>
 
     <div class="note"><strong>Verify it worked</strong> &mdash; open a NEW Command Prompt (close any old ones first; Start menu &rarr; type <strong>cmd</strong> &rarr; press Enter) and type:</div>
@@ -289,7 +294,7 @@
       <strong>If it says <em>"'python' is not recognized"</em>, or the Microsoft Store pops open</strong> &mdash; Windows can't find Python yet. Two things to try, in order:
       <ol style="margin: 8px 0 0 18px; padding: 0;">
         <li>Close every Command Prompt window and open a brand new one. A window opened before the install can't see it.</li>
-        <li>Double-click the <code>Launch Claude.bat</code> you made on Page 1 and tell Claude: <em>"python --version isn't working after I installed Python. Fix my PATH."</em> This is exactly the kind of thing it sorts out for you.</li>
+        <li>Double-click the <code>Launch lilbuddy.bat</code> you made on Page 1 and tell lil'buddy: <em>"python --version isn't working after I installed Python. Fix my PATH."</em> This is exactly the kind of thing it sorts out for you.</li>
       </ol>
       If the Microsoft Store opens instead of printing a version, that's a Windows placeholder, not Python &mdash; close the Store and re-run the installer from <a href="https://www.python.org/downloads/windows/" target="_blank" rel="noopener">python.org</a>.
     </div>
@@ -316,7 +321,7 @@
       <strong>Heads up on the app layout:</strong> Contractors Cloud moves settings screens around between
       releases, so the exact menu names below may not match what you see. The <em>concepts</em> don't
       change &mdash; you're creating an API access token, copying it once, and finding your company id.
-      Hunt for those ideas, and if a label looks different, tell Claude Code what's on your screen and
+      Hunt for those ideas, and if a label looks different, tell lil'buddy what's on your screen and
       it'll orient you.
     </div>
 
@@ -351,7 +356,7 @@
       <ul style="margin: 8px 0 0 18px; padding: 0;">
         <li>Anyone holding it can do everything your user account can do, with no password and no second factor.</li>
         <li>It goes in your local <code>.env</code> file and nowhere else. Not in the code. Not in a comment. Not in a screenshot.</li>
-        <li><strong>Never paste it into a chat window.</strong> Not into Claude Code, not into email, not into a text message, not into a support ticket. Claude does not need to see your token to write code that uses it &mdash; the code reads it from the file at run time. This is a rule for every API key you will ever handle, and this is the exercise where you build the habit.</li>
+        <li><strong>Never paste it into a chat window.</strong> Not into lil'buddy, not into email, not into a text message, not into a support ticket. lil'buddy does not need to see your token to write code that uses it &mdash; the code reads it from the file at run time. This is a rule for every API key you will ever handle, and this is the exercise where you build the habit.</li>
         <li>If you think it leaked, delete it on that same Integrations screen and make a new one. Takes a minute, ends the problem.</li>
       </ul>
     </div>
@@ -396,7 +401,7 @@ Read only to start.</div>
       &bull; An API access token<br>
       &bull; The base URL: https://api.contractorscloud.com/api/v1<br>
       &bull; A company id (or a plan to get one in Section 6)<br><br>
-      Keep the token in a file on your own machine. You will paste it into <code>.env</code> yourself in the next section, by hand, and you will not show it to Claude.
+      Keep the token in a file on your own machine. You will paste it into <code>.env</code> yourself in the next section, by hand, and you will not show it to lil'buddy.
     </div>
   </div>
 </div>
@@ -420,7 +425,7 @@ Read only to start.</div>
       <label for="s4-1">Made the project folder <code>C:\dev\JobLogImporter</code></label>
     </div>
 
-    <p><strong>Give this project its own launcher.</strong> Same recipe as the <code>Launch Claude.bat</code> you made on Page 1 (<a href="index.html#launcher">full how-to, plus the Mac version</a>). Open Notepad, copy these three lines in, then choose <strong>File</strong> &rarr; <strong>Save As</strong>, set <strong>Save as type</strong> to <strong>All files (*.*)</strong>, and save it as <code>C:\dev\Launch JobLogImporter.bat</code>.</p>
+    <p><strong>Give this project its own launcher.</strong> Same recipe as the <code>Launch lilbuddy.bat</code> you made on Page 1 (<a href="setup.html#launcher">full how-to, plus the Mac version</a>). Open Notepad, copy these three lines in, then choose <strong>File</strong> &rarr; <strong>Save As</strong>, set <strong>Save as type</strong> to <strong>All files (*.*)</strong>, and save it as <code>C:\dev\Launch JobLogImporter.bat</code>.</p>
     <div class="code-block"><span class="code-label">Launch JobLogImporter.bat &mdash; editable</span><button class="copy-btn" onclick="copyEdit(this)">Copy</button><button class="copy-btn ghost" onclick="resetEdit(this)">Reset</button><textarea class="code-edit" spellcheck="false" rows="3">@echo off
 cd /d "C:\dev\JobLogImporter"
 claude</textarea></div>
@@ -431,14 +436,14 @@ claude</textarea></div>
       <label for="s4-2">Saved <code>Launch JobLogImporter.bat</code> in <code>C:\dev</code></label>
     </div>
 
-    <p><strong>Start Claude.</strong> Double-click <code>Launch JobLogImporter.bat</code>. Claude opens, already standing in your project folder. Any time you come back to this exercise, double-click it again.</p>
+    <p><strong>Start lil'buddy.</strong> Double-click <code>Launch JobLogImporter.bat</code>. lil'buddy opens, already standing in your project folder. Any time you come back to this exercise, double-click it again.</p>
 
     <div class="substep" data-step="4-3">
       <input type="checkbox" id="s4-3">
-      <label for="s4-3">Double-clicked the launcher and Claude is running in the project folder</label>
+      <label for="s4-3">Double-clicked the launcher and lil'buddy is running in the project folder</label>
     </div>
 
-    <p>First, have Claude set up the project structure. Notice what this prompt does <em>not</em> contain: your token. It tells Claude to write a <code>.env</code> file with a placeholder in it, and you will replace the placeholder yourself, in Notepad, in a moment.</p>
+    <p>First, have lil'buddy set up the project structure. Notice what this prompt does <em>not</em> contain: your token. It tells lil'buddy to write a <code>.env</code> file with a placeholder in it, and you will replace the placeholder yourself, in Notepad, in a moment.</p>
 
     <div class="code-block">
       <span class="code-label">Prompt: Set up the middleware project</span>
@@ -480,7 +485,7 @@ must read it from .env at run time.</div>
 
     <div class="substep" data-step="4-4">
       <input type="checkbox" id="s4-4">
-      <label for="s4-4">Gave Claude the prompt and it created all the files</label>
+      <label for="s4-4">Gave lil'buddy the prompt and it created all the files</label>
     </div>
 
     <p>Now put your token in, by hand:</p>
@@ -500,7 +505,7 @@ must read it from .env at run time.</div>
     </div>
 
     <div class="warning-note">
-      <strong>Your .env file contains a live key to your CRM.</strong> The .gitignore ensures it won't get uploaded if you ever use Git. But also: don't copy your .env file to other computers, don't email it, don't put it in a shared folder, and don't paste its contents into any chat or forum. If Claude ever offers to print the file for you, tell it no.
+      <strong>Your .env file contains a live key to your CRM.</strong> The .gitignore ensures it won't get uploaded if you ever use Git. But also: don't copy your .env file to other computers, don't email it, don't put it in a shared folder, and don't paste its contents into any chat or forum. If lil'buddy ever offers to print the file for you, tell it no.
     </div>
   </div>
 </div>
@@ -512,7 +517,7 @@ must read it from .env at run time.</div>
     <div class="section-title">Build the Middleware</div>
   </div>
   <div class="step-body">
-    <p>Now for the big build. This prompt tells Claude to create the entire Flask application. It's longer than previous prompts because there's more to build, but the pattern is the same &mdash; describe what you want, Claude builds it.</p>
+    <p>Now for the big build. This prompt tells lil'buddy to create the entire Flask application. It's longer than previous prompts because there's more to build, but the pattern is the same &mdash; describe what you want, lil'buddy builds it.</p>
 
     <div class="code-block">
       <span class="code-label">Prompt: Build the job log importer</span>
@@ -581,12 +586,12 @@ After building, start the Flask server so I can test.</div>
 
     <div class="substep" data-step="5-1">
       <input type="checkbox" id="s5-1">
-      <label for="s5-1">Gave Claude the build prompt</label>
+      <label for="s5-1">Gave lil'buddy the build prompt</label>
     </div>
 
     <div class="substep" data-step="5-2">
       <input type="checkbox" id="s5-2">
-      <label for="s5-2">Reviewed Claude's plan &mdash; it should mention Flask, the bearer token header, the Contractors Cloud endpoints, and the page structure</label>
+      <label for="s5-2">Reviewed lil'buddy's plan &mdash; it should mention Flask, the bearer token header, the Contractors Cloud endpoints, and the page structure</label>
     </div>
 
     <div class="substep" data-step="5-3">
@@ -595,25 +600,25 @@ After building, start the Flask server so I can test.</div>
     </div>
 
     <div class="note">
-      <strong>This build takes longer than the previous exercises.</strong> Claude is creating multiple files (app.py, cc_client.py, templates, requirements.txt), installing Python packages, and possibly setting up the Flask server. Let it work. If it asks you to approve running commands (like <code>pip install</code>), say yes.
+      <strong>This build takes longer than the previous exercises.</strong> lil'buddy is creating multiple files (app.py, cc_client.py, templates, requirements.txt), installing Python packages, and possibly setting up the Flask server. Let it work. If it asks you to approve running commands (like <code>pip install</code>), say yes.
     </div>
 
     <div class="substep" data-step="5-4">
       <input type="checkbox" id="s5-4">
-      <label for="s5-4">Claude created all the files and installed the dependencies</label>
+      <label for="s5-4">lil'buddy created all the files and installed the dependencies</label>
     </div>
 
     <div class="substep" data-step="5-5">
       <input type="checkbox" id="s5-5">
-      <label for="s5-5">The Flask server started (Claude should start it, or told me how to)</label>
+      <label for="s5-5">The Flask server started (lil'buddy should start it, or told me how to)</label>
     </div>
 
     <div class="note">
-      <strong>If Claude didn't start the server,</strong> ask it: "Start the Flask server for me." Or you can ask Claude to run <code>python app.py</code>. You should see something like <code>* Running on http://127.0.0.1:5000</code> in the output.
+      <strong>If lil'buddy didn't start the server,</strong> ask it: "Start the Flask server for me." Or you can ask lil'buddy to run <code>python app.py</code>. You should see something like <code>* Running on http://127.0.0.1:5000</code> in the output.
     </div>
 
     <div class="note">
-      <strong>Before you click anything, check one thing.</strong> Ask Claude: <em>"Show me every place in this project where the token is used, and confirm it is never written to a log, a template, or the console."</em> Reading the answer is part of the exercise. A middleware that leaks its own key into a log file is a middleware you cannot deploy.
+      <strong>Before you click anything, check one thing.</strong> Ask lil'buddy: <em>"Show me every place in this project where the token is used, and confirm it is never written to a log, a template, or the console."</em> Reading the answer is part of the exercise. A middleware that leaks its own key into a log file is a middleware you cannot deploy.
     </div>
   </div>
 </div>
@@ -633,7 +638,7 @@ After building, start the Flask server so I can test.</div>
 
     <div class="substep" data-step="6-1">
       <input type="checkbox" id="s6-1">
-      <label for="s6-1">Asked Claude to open <a href="http://localhost:5000" target="_blank" style="color: #4472C4;">http://localhost:5000</a> in my browser (or just click the link)</label>
+      <label for="s6-1">Asked lil'buddy to open <a href="http://localhost:5000" target="_blank" style="color: #4472C4;">http://localhost:5000</a> in my browser (or just click the link)</label>
     </div>
 
     <div class="substep" data-step="6-2">
@@ -656,7 +661,7 @@ After building, start the Flask server so I can test.</div>
     </div>
 
     <div class="note">
-      <strong>You'll need to restart the Flask server</strong> after editing <code>.env</code>, because the values are read when the app starts. Tell Claude <em>"restart the server"</em>.
+      <strong>You'll need to restart the Flask server</strong> after editing <code>.env</code>, because the values are read when the app starts. Tell lil'buddy <em>"restart the server"</em>.
     </div>
 
     <p><strong>Now read some real data back.</strong></p>
@@ -669,7 +674,7 @@ After building, start the Flask server so I can test.</div>
     <p>Stop and look at that for a second. That table was not typed by anyone. Your code asked Contractors Cloud a question and Contractors Cloud answered it. That is the read half of middleware, and it is already useful on its own &mdash; every dashboard, every report, every export you ever build starts exactly here.</p>
 
     <div class="warning-note">
-      <strong>If the connection failed,</strong> go back to Claude Code and tell it what happened. Paste the status code and any error message (paste the <em>error</em>, never the token). Common issues:<br>
+      <strong>If the connection failed,</strong> go back to lil'buddy and tell it what happened. Paste the status code and any error message (paste the <em>error</em>, never the token). Common issues:<br>
       &bull; <strong>401 Unauthorized</strong> &mdash; the token is wrong, expired, or was pasted with a stray space or line break. Open <code>.env</code> and check that the value sits on one line with nothing after it.<br>
       &bull; <strong>403 Forbidden</strong> &mdash; the token is valid but the user it belongs to lacks permission for that endpoint. This is an account permissions question for your administrator, not a code bug.<br>
       &bull; <strong>An HTML page instead of JSON</strong> &mdash; you forgot the <code>Accept: application/json</code> header. The API will hand you a web page if you don't ask for data.<br>
@@ -771,7 +776,7 @@ Show me the note as the server has it.</div>
 
     <div class="substep" data-step="7-9">
       <input type="checkbox" id="s7-9">
-      <label for="s7-9">Asked Claude to add a route that sends <code>DELETE /projects/&lt;project_id&gt;/notes/&lt;note_id&gt;</code>, and deleted the test note</label>
+      <label for="s7-9">Asked lil'buddy to add a route that sends <code>DELETE /projects/&lt;project_id&gt;/notes/&lt;note_id&gt;</code>, and deleted the test note</label>
     </div>
 
     <div class="note">
@@ -824,7 +829,7 @@ Show me the note as the server has it.</div>
     <p>Creating a project does more than create a project. It writes a system note into the activity feed, it fires a webhook, it geocodes the address if you didn't supply coordinates, and in an account with CompanyCam connected it spawns a matching place over there too. None of that is a defect. It is what "create a project" means in this system. Before you automate a write, ask what else that write sets in motion &mdash; and remember there's no sandbox in which to find out gently.</p>
 
     <p><strong>7. There is a rate limit, and you should stay well under it.</strong></p>
-    <p>The ceiling sits around 300 requests per minute. A loop over a few hundred jobs will hit that without trying. Put a small deliberate pause between requests (a quarter of a second is plenty), and cache what you've already fetched so a re-run doesn't re-ask. Your build prompt in Section 5 already asked Claude for both.</p>
+    <p>The ceiling sits around 300 requests per minute. A loop over a few hundred jobs will hit that without trying. Put a small deliberate pause between requests (a quarter of a second is plenty), and cache what you've already fetched so a re-run doesn't re-ask. Your build prompt in Section 5 already asked lil'buddy for both.</p>
 
     <div class="explain-box">
       <strong>The one rule underneath all seven:</strong> the API's response is a claim, not a receipt. Verify by reading back. Every serious integration you build will have a verification step, and the ones that don't are the ones that quietly corrupt data for six weeks before anyone notices.
@@ -837,7 +842,7 @@ Show me the note as the server has it.</div>
 
     <div class="substep" data-step="8-2">
       <input type="checkbox" id="s8-2">
-      <label for="s8-2">Asked Claude to write these into my project's CLAUDE.md, so the next session starts knowing them</label>
+      <label for="s8-2">Asked lil'buddy to write these into my project's CLAUDE.md, so the next session starts knowing them</label>
     </div>
   </div>
 </div>
@@ -868,11 +873,11 @@ Show me the note as the server has it.</div>
 
     <div class="substep" data-step="9-3">
       <input type="checkbox" id="s9-3">
-      <label for="s9-3">Typed <code>exit</code> to end the Claude Code session</label>
+      <label for="s9-3">Typed <code>exit</code> to end the lil'buddy session</label>
     </div>
 
     <div class="note">
-      <strong>To stop the Flask server:</strong> tell Claude <em>"stop the server"</em>. To start it again later, double-click <code>Launch JobLogImporter.bat</code> and tell Claude <em>"start the server"</em>.
+      <strong>To stop the Flask server:</strong> tell lil'buddy <em>"stop the server"</em>. To start it again later, double-click <code>Launch JobLogImporter.bat</code> and tell lil'buddy <em>"start the server"</em>.
     </div>
 
     <div class="note">
@@ -899,8 +904,8 @@ Show me the note as the server has it.</div>
     <p>The pattern is always the same:</p>
     <ol>
       <li>Create a project folder with CLAUDE.md and a context/ folder (PROJECT.md, JOURNAL.md)</li>
-      <li>Describe what you want to Claude</li>
-      <li>Review the plan, approve it, let Claude build it</li>
+      <li>Describe what you want to lil'buddy</li>
+      <li>Review the plan, approve it, let lil'buddy build it</li>
       <li>Test, customize, iterate</li>
       <li>Update context/JOURNAL.md before closing</li>
     </ol>
@@ -914,7 +919,7 @@ Show me the note as the server has it.</div>
       <li>Connect to other APIs &mdash; Google, a supplier portal, an accounting system, whatever else your business runs on</li>
     </ul>
 
-    <p>Every one of these follows the same pattern you just learned. The only difference is which API you're talking to and what the UI looks like. Claude handles the technical details. You handle the vision.</p>
+    <p>Every one of these follows the same pattern you just learned. The only difference is which API you're talking to and what the UI looks like. lil'buddy handles the technical details. You handle the vision.</p>
 
     <div class="substep" data-step="10-1">
       <input type="checkbox" id="s10-1">
@@ -926,7 +931,7 @@ Show me the note as the server has it.</div>
 <!-- ==================== DONE ==================== -->
 <div id="allDone" style="display:none; text-align:center; padding: 30px; background: #e8f5e9; border-radius: 12px; margin-top: 20px;">
   <h2 style="color: #27ae60; margin-bottom: 8px;">Tutorial Complete!</h2>
-  <p style="color: #555; line-height: 1.6;">You went from "what's a terminal?" to building middleware that reads and writes your CRM, against a live system, without breaking it. That's not a small thing. The tools are yours now &mdash; Claude Code, the foundation (CLAUDE.md plus a context/ folder with PROJECT.md and JOURNAL.md), and the workflow. Go build something your business needs.</p>
+  <p style="color: #555; line-height: 1.6;">You went from "what's a terminal?" to building middleware that reads and writes your CRM, against a live system, without breaking it. That's not a small thing. The tools are yours now &mdash; lil'buddy, the foundation (CLAUDE.md plus a context/ folder with PROJECT.md and JOURNAL.md), and the workflow. Go build something your business needs.</p>
 </div>
 
 <div class="next-page" style="background: linear-gradient(135deg, #1A3C6E, #4472C4);">
@@ -938,7 +943,7 @@ Show me the note as the server has it.</div>
 <div style="text-align:center;">
   <button class="reset-btn" onclick="resetAll()">Reset all checkboxes</button>
   <br><br>
-  <a href="index.html" style="color: #4472C4; font-size: 13px;">Back to the beginning</a>
+  <a href="index.html" style="color: #4472C4; font-size: 13px;">Back to the lil'buddy hub</a>
 </div>
 
 </div>
