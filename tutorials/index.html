@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>lil'buddy Tutorials</title>
-<meta name="description" content="lil'buddy tutorials: set up an AI building partner, then learn how-tos for podcasts, Google Drive, QuickBooks Online, cash flow and everyday tool tricks.">
+<title>Tutorials</title>
+<meta name="description" content="Step-by-step tutorials, one action per step: lil'buddy (your AI building partner), QuickBooks Online and 13-week cash flow.">
 <link rel="icon" type="image/svg+xml" href="/brand/claude/favicon/favicon-source.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/brand/claude/favicon/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/brand/claude/favicon/apple-touch-icon.png">
 <meta name="theme-color" content="#1A3C6E">
-<meta property="og:title" content="lil'buddy Tutorials: Show Me Whatcha Got">
-<meta property="og:description" content="Set up an AI building partner, then pick up how-tos for podcasts, Google Drive, QuickBooks Online and cash flow.">
+<meta property="og:title" content="Tutorials">
+<meta property="og:description" content="lil'buddy, QuickBooks Online and Cash Flow tutorials. One action per step.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dlerhetal.tech/tutorials/">
 <link rel="stylesheet" href="/assets/lilbuddy.css">
@@ -19,7 +19,7 @@
      If the anchor is not on this hub, send the visitor to the same anchor on setup.html. */
   (function () {
     var h = location.hash;
-    if (h && h.length > 1 && !/^#(start|tracks|basics|podcasts|drive|qbo|cashflow|cookbook|whatelse)$/.test(h)) {
+    if (h && h.length > 1 && !/^#(shelf|lilbuddy|qbo|cfm)$/.test(h)) {
       location.replace('setup.html' + h);
     }
   })();
@@ -42,26 +42,13 @@
 <main>
 
   <header class="hero">
-    <p class="kicker">Show Me Whatcha Got</p>
-    <h1>lil<span class="apos">'</span>buddy</h1>
-    <p>Your AI building partner. You say what you want in plain English; lil'buddy writes the code, makes the files and runs the commands while you watch. Start with the basics, then pick up a how-to for whatever is eating your week.</p>
-    <a href="setup.html" class="hero-cta">Start with setup</a>
-    <p class="hero-note">lil'buddy runs on Claude Code, Anthropic's coding tool. You will see that name only where you install it or type a command.</p>
+    <p class="kicker">Tutorials</p>
+    <h1>Learn it by doing it</h1>
+    <p>Step-by-step tutorials for the person who ends up running the tools: one action per step, with a check that each step worked. Pick a tutorial and start at step one.</p>
   </header>
 
-  <section id="start">
-    <p class="section-label">Start here</p>
-    <ol class="path">
-      <li class="go"><a class="step-title" href="setup.html">Set up lil'buddy</a><span>Install, sign in, and write the file that teaches lil'buddy how you work.</span></li>
-      <li><a class="step-title" href="exercise-eisenhower.html">Build a task board</a><span>Your first real build: one sentence in, a working page out.</span></li>
-      <li><a class="step-title" href="exercise-homework.html">Build a form that emails you</a><span>A front end plus a small back end that sends the answers.</span></li>
-      <li><a class="step-title" href="exercise-middleware.html">Connect two systems</a><span>Push data into your books or your CRM through an API.</span></li>
-      <li><a class="step-title" href="harness-and-memory.html">Make it stick</a><span>Memory, permissions and the habits that keep sessions smooth.</span></li>
-    </ol>
-  </section>
-
-  <section id="tracks">
-    <p class="section-label">Tracks</p>
+  <section id="shelf">
+    <p class="section-label">Tutorials</p>
     <div class="legend">
       <span><span class="chip live">Live</span> ready to follow</span>
       <span><span class="chip outline">Outline</span> the plan is up, steps are being written</span>
@@ -70,96 +57,41 @@
 
     <div class="tracks">
 
-      <article class="track featured" id="basics">
-        <h2>lil'buddy basics</h2>
-        <p class="track-blurb">The core series. Everything else on this page assumes you have done Setup.</p>
-        <ul>
-          <li><span class="t"><a href="setup.html">Setup &amp; Foundation</a><small>Install, sign in, your first conversation, a one-click launcher, backups</small></span><span class="chip live">Live</span></li>
-          <li><span class="t"><a href="exercise-eisenhower.html">Exercise 1: Eisenhower Matrix</a><small>A four-quadrant task board in one file</small></span><span class="chip live">Live</span></li>
-          <li><span class="t"><a href="exercise-homework.html">Exercise 2: Email Form</a><small>A client homework form that sends you the answers</small></span><span class="chip live">Live</span></li>
-          <li><span class="t"><a href="exercise-middleware.html">Exercise 3: Middleware (QuickBooks)</a><small>Import bills into QuickBooks Online through its API</small></span><span class="chip live">Live</span></li>
-          <li><span class="t"><a href="exercise-middleware-cc.html">Exercise 3: Middleware (Contractors Cloud)</a><small>The same exercise for shops on a construction CRM</small></span><span class="chip live">Live</span></li>
-          <li><span class="t"><a href="harness-and-memory.html">Harness &amp; Memory</a><small>Auto-memory, allowlists, hooks, skills and subagents</small></span><span class="chip live">Live</span></li>
-          <li><span class="t"><a href="anatomy.html">What goes into a lil'buddy tutorial</a><small>The template every page here follows</small></span><span class="chip live">Live</span></li>
+      <article class="track featured" id="lilbuddy">
+        <h2>lil'buddy</h2>
+        <p class="track-blurb"><strong>Current focus.</strong> Your AI building partner: set it up, then build a task board, a form that emails you and a link between two systems. Plus how-tos for podcasts, Google Drive and a cookbook of tool tricks.</p>
+        <ul class="tlist">
+          <li><span class="t"><a href="setup.html">Setup &amp; Foundation</a></span><span class="chip live">Live</span></li>
+          <li><span class="t"><a href="exercise-eisenhower.html">Exercise 1: Eisenhower Matrix</a></span><span class="chip live">Live</span></li>
+          <li><span class="t"><a href="exercise-homework.html">Exercise 2: Email Form</a></span><span class="chip live">Live</span></li>
+          <li><span class="t"><a href="exercise-middleware.html">Exercise 3: Middleware</a></span><span class="chip live">Live</span></li>
+          <li><span class="t"><a href="harness-and-memory.html">Harness &amp; Memory</a></span><span class="chip live">Live</span></li>
         </ul>
-      </article>
-
-      <article class="track" id="podcasts">
-        <h2>Podcasts with lil'buddy</h2>
-        <p class="track-blurb">Turn a page of notes into a listenable episode.</p>
-        <ul>
-          <li><span class="t"><a href="podcasts.html#source">Write the source doc</a></span><span class="chip outline">Outline</span></li>
-          <li><span class="t"><a href="podcasts.html#capture">Drop it in your Capture folder</a></span><span class="chip outline">Outline</span></li>
-          <li><span class="t"><a href="podcasts.html#notebooklm">Make the episode in NotebookLM</a></span><span class="chip outline">Outline</span></li>
-          <li><span class="t"><a href="podcasts.html#publish">Publish it</a></span><span class="chip outline">Outline</span></li>
-        </ul>
-        <p class="track-foot"><a href="podcasts.html">Open the outline</a></p>
-      </article>
-
-      <article class="track" id="drive">
-        <h2>Google Drive &amp; Docs</h2>
-        <p class="track-blurb">Get your files where lil'buddy can reach them.</p>
-        <ul>
-          <li><span class="t"><a href="google-drive.html#mount">Drive for desktop</a><small>Your Drive as a drive letter</small></span><span class="chip outline">Outline</span></li>
-          <li><span class="t"><a href="google-drive.html#inbox">A capture inbox</a><small>One folder every device drops into</small></span><span class="chip outline">Outline</span></li>
-          <li><span class="t"><a href="google-drive.html#sharing">Sharing without regret</a></span><span class="chip outline">Outline</span></li>
-          <li><span class="t"><a href="google-drive.html#gdoc">The .gdoc placeholder gotcha</a></span><span class="chip outline">Outline</span></li>
-          <li><span class="t"><a href="google-drive.html#reading">Getting lil'buddy to read a Doc</a></span><span class="chip outline">Outline</span></li>
-        </ul>
-        <p class="track-foot"><a href="google-drive.html">Open the outline</a></p>
+        <p class="track-foot"><a href="lilbuddy.html">Open the lil'buddy tutorial</a></p>
       </article>
 
       <article class="track" id="qbo">
         <h2>QuickBooks Online</h2>
         <p class="track-blurb">For the owner who ends up doing the books.</p>
-        <ul>
+        <ul class="tlist">
           <li><span class="t"><a href="/qbo/enter-a-bill.html">Enter a bill</a></span><span class="chip live">Live</span></li>
           <li><span class="t"><a href="/qbo/match-bank-transactions.html">Match downloaded transactions</a></span><span class="chip live">Live</span></li>
           <li><span class="t"><a href="/qbo/reconcile-an-account.html">Reconcile an account</a></span><span class="chip live">Live</span></li>
           <li><span class="t"><a href="/qbo/create-and-send-an-invoice.html">Create and send an invoice</a></span><span class="chip live">Live</span></li>
           <li><span class="t"><a href="/qbo/clear-aged-receivables.html">Clear out aged receivables</a></span><span class="chip live">Live</span></li>
-          <li><span class="t"><a href="qbo-more.html#paid">Record a bill you already paid</a></span><span class="chip outline">Outline</span></li>
-          <li><span class="t"><a href="qbo-more.html#recurring">Set up a recurring expense</a></span><span class="chip outline">Outline</span></li>
-          <li><span class="t"><a href="qbo-more.html#reports">Read the three reports that matter</a></span><span class="chip outline">Outline</span></li>
+          <li><span class="t"><a href="qbo-more.html">More QuickBooks how-tos</a></span><span class="chip outline">Outline</span></li>
         </ul>
-        <p class="track-foot"><a href="/qbo/">All QBO wizards</a></p>
+        <p class="track-foot"><a href="/qbo/">Open the QuickBooks Online tutorial</a></p>
       </article>
 
-      <article class="track" id="cashflow">
-        <h2>Cash flow</h2>
+      <article class="track" id="cfm">
+        <h2>Cash Flow (CFM)</h2>
         <p class="track-blurb">Keep a 13-week cash flow model current, one action per step.</p>
-        <ul>
+        <ul class="tlist">
           <li><span class="t"><a href="/cfm/basic.html">CFM Basic: update the 13-week model</a></span><span class="chip live">Live</span></li>
           <li><span class="t">Read the model: where the cash goes next</span><span class="chip soon">Coming soon</span></li>
         </ul>
-        <p class="track-foot"><a href="/cfm/">All cash flow wizards</a></p>
-      </article>
-
-      <article class="track" id="cookbook">
-        <h2>The Cookbook</h2>
-        <p class="track-blurb">Short recipes for the tool traps that cost an afternoon the first time.</p>
-        <ul>
-          <li><span class="t"><a href="cookbook.html#export-excel">"Export to Excel" saves nothing</a></span><span class="chip live">Live</span></li>
-          <li><span class="t"><a href="cookbook.html#schedule-payment">The "Schedule online payment" trap</a></span><span class="chip live">Live</span></li>
-          <li><span class="t"><a href="cookbook.html#check-images">Check payees hide in statement images</a></span><span class="chip live">Live</span></li>
-          <li><span class="t"><a href="cookbook.html#excel-autosave">Turn off AutoSave before a script writes</a></span><span class="chip live">Live</span></li>
-          <li><span class="t"><a href="cookbook.html#pages-deploy">Check a website update by content</a></span><span class="chip live">Live</span></li>
-          <li><span class="t"><a href="cookbook.html">All recipes</a><small>Nineteen and counting</small></span><span class="chip live">Live</span></li>
-        </ul>
-        <p class="track-foot"><a href="cookbook.html">Open the cookbook</a></p>
-      </article>
-
-      <article class="track" id="whatelse">
-        <h2>What else?</h2>
-        <p class="track-blurb">Tracks on the list. Each one will follow the same <a href="anatomy.html">tutorial template</a>.</p>
-        <ul>
-          <li><span class="t">Excel &amp; Google Sheets with lil'buddy</span><span class="chip soon">Coming soon</span></li>
-          <li><span class="t">Google Apps Script: small automations</span><span class="chip soon">Coming soon</span></li>
-          <li><span class="t">Publish a page with GitHub Pages</span><span class="chip soon">Coming soon</span></li>
-          <li><span class="t">Email &amp; calendar: drafts, reminders, follow-ups</span><span class="chip soon">Coming soon</span></li>
-          <li><span class="t">Phone capture: notes and voice memos into your inbox</span><span class="chip soon">Coming soon</span></li>
-          <li><span class="t">Backups that actually restore</span><span class="chip soon">Coming soon</span></li>
-        </ul>
+        <p class="track-foot"><a href="/cfm/">Open the Cash Flow tutorial</a></p>
       </article>
 
     </div>
