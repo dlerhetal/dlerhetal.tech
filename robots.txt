@@ -30,6 +30,10 @@ Disallow: /who/
 # Reached by direct link only, never linked from the index.
 Disallow: /runner/
 
+# Client hub redirect (added 2026-11-30). A one-line page that forwards to the signed-in hub
+# on the private host; it carries no client content. Reached by direct link only.
+Disallow: /atn/
+
 # --- Everything else is deliberately public and stays crawlable ---
 # /                        the site index
 # /tutorials/  /setup/     published how-to material
