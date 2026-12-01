@@ -19,7 +19,7 @@
      If the anchor is not on this hub, send the visitor to the same anchor on setup.html. */
   (function () {
     var h = location.hash;
-    if (h && h.length > 1 && !/^#(shelf|lilbuddy|qbo|cfm)$/.test(h)) {
+    if (h && h.length > 1 && !/^#(shelf|lilbuddy|qbo|cfm|sales)$/.test(h)) {
       location.replace('setup.html' + h);
     }
   })();
@@ -92,6 +92,15 @@
           <li><span class="t">Read the model: where the cash goes next</span><span class="chip soon">Coming soon</span></li>
         </ul>
         <p class="track-foot"><a href="/cfm/">Open the Cash Flow tutorial</a></p>
+      </article>
+
+      <article class="track" id="sales">
+        <h2>Sales and Marketing</h2>
+        <p class="track-blurb">Find the businesses worth calling, with tools your library card already pays for.</p>
+        <ul class="tlist">
+          <li><span class="t"><a href="data-axle-target-list.html">Data Axle Reference Solutions: build a target business list</a></span><span class="chip outline">Outline</span></li>
+        </ul>
+        <p class="track-foot"><a href="data-axle-target-list.html">Open the target list tutorial</a></p>
       </article>
 
     </div>
